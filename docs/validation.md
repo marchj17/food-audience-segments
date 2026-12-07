@@ -143,3 +143,14 @@ Takeout regulars 13.0% (±1.0), Everything-matters enthusiasts 9.9% (±0.9). Pro
 **Answer-style finding:** Everything-matters enthusiasts pick "extremely often" on unrelated health-topic questions
 about twice as often as everyone else (15% of answers vs. 8%). Part of this segment's "everything matters" profile is a
 general habit of using the top of rating scales. Personas must say so and avoid over-reading its food intensity.
+
+## Phase 5: persona number check
+
+`scripts/check_personas.py` checks every percentage in `docs/segments.md` and `docs/personas/*.md` against `outputs/segment_profiles.csv`, `outputs/segment_sizes.csv` and the answer-style table:
+- Paired claims ("X% ... (all adults: Y%)") must match one profile row on both numbers.
+- Other percentages must appear in that segment's column or the Total column.
+- Size lines must match share, margin and respondent count.
+- Every file must carry the Pew attribution and disclaimer.
+
+Result (2026-12-07): all 6 files pass. Test of the check: a planted wrong pair (91% with all adults 49%) and a wrong margin (±1.4) were both flagged, then reverted.
+Limit: unpaired numbers are only checked for membership, so a right number on the wrong trait could slip through there. Phase 6 (independent recompute) covers this.
