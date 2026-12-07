@@ -1,5 +1,6 @@
 # Raw Pew microdata must never be committed (Pew terms; see docs/data-terms.md)
 data/raw/
+data/processed/
 *.sav
 *.por
 *.zip
