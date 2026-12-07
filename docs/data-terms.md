@@ -29,7 +29,8 @@
 - Raw data (`data/raw/`: `.sav`, `.csv`, codebook, questionnaire, methodology PDFs) **never** goes in Git or anywhere
   public.
 - Publish only aggregated, weighted results. No respondent-level rows, including saved segment assignments.
-- Respect the minimum group size (to be set in Phase 2) for anything reported.
+- Minimum group size: **150 unweighted respondents** (set by John 2026-12-07). No result is reported for any
+  group or cell with fewer than 150 respondents behind it.
 
 ## Attribution block for outputs
 > Data: Pew Research Center, American Trends Panel Wave 164 (Feb. 24–Mar. 2, 2025). Analysis by John March. Pew
