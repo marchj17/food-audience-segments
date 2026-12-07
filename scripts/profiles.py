@@ -90,17 +90,18 @@ assert round(gpt) == 34, gpt  # Pew short read, June 2025: 34% of U.S. adults ha
 
 # ---------- sizing ----------
 order = list(SEGMENTS)
-size_rows = []
+size_rows, size_csv = [], []
 for s in order:
     p, n = share[s] / 100, nseg[s]
     moe = 1.96 * np.sqrt(deff * p * (1 - p) / len(df)) * 100
     post = (w.to_numpy() * probs[:, s]).sum() / w.sum() * 100
     size_rows.append(f"| {SEGMENTS[s]} | {share[s]:.1f}% | ±{moe:.1f} | {share[s] - moe:.1f}–{share[s] + moe:.1f}% "
                      f"| {post:.1f}% | {n:,} |")
+    size_csv.append(dict(segment=SEGMENTS[s], share=round(share[s], 4), moe=round(moe, 4), n=int(n)))
 
 # ---------- profiles ----------
 cols = ["Total"] + [SEGMENTS[s] for s in order]
-table, diffs, suppressed = [], {s: [] for s in order}, 0
+table, diffs, suppressed, prof_csv = [], {s: [] for s in order}, 0, []
 section = None
 for sec, label, base, hit, wt in ROWS:
     tot, _ = pct(base, hit, wt)
@@ -115,6 +116,7 @@ for sec, label, base, hit, wt in ROWS:
         table.append(f"| **{sec}** |" + " |" * len(cols))
         section = sec
     table.append(f"| {label} | " + " | ".join("—" if c is None else f"{c:.0f}" for c in cells) + " |")
+    prof_csv.append(dict(section=sec, label=label, **{c: (None if v is None else round(v, 4)) for c, v in zip(cols, cells)}))
 
 # ---------- response-style check: share of "extremely often" answers on 4 unrelated health-topic items ----------
 ht = df[[f"HEALTH_TALK1_{l}_W164" for l in "abcdefgh"]]
@@ -154,5 +156,8 @@ out += ["## Answer-style check", "",
         "| " + " | ".join(style) + " |", "|---" * len(style) + "|",
         "| " + " | ".join(f"{v * 100:.0f}%" for v in style.values()) + " |", ""]
 open("docs/segment-profiles.md", "w").write("\n".join(out))
+# Aggregated tables for charts and the persona number check (no respondent-level data)
+pd.DataFrame(size_csv).to_csv("outputs/segment_sizes.csv", index=False)
+pd.DataFrame(prof_csv).to_csv("outputs/segment_profiles.csv", index=False)
 print(f"OK: checks passed; {len(ROWS)} profile rows, {suppressed} cells suppressed (<{MIN_N}); "
       "wrote docs/segment-profiles.md")
