@@ -1,6 +1,6 @@
 # Five food segments of U.S. adults
 
-Segments come from a latent class analysis of 11 food attitude and behavior items in Pew Research Center's American Trends Panel Wave 164 (Feb. 24–Mar. 2, 2025). Demographics and media habits were **not** used to form the segments; they only describe them. All percentages are weighted to represent U.S. adults. Segment names are draft labels.
+Segments come from a latent class analysis of 11 food attitude and behavior items in Pew Research Center's American Trends Panel Wave 164 (Feb. 24–Mar. 2, 2025). Demographics and media habits were **not** used to form the segments; they only describe them. All percentages are weighted to represent U.S. adults. Segment names approved by John March on 2026-12-07.
 
 | Segment | Share of U.S. adults | 95% margin | Respondents | Defined by | Stability (mean / worst Jaccard) |
 |---|---|---|---|---|---|

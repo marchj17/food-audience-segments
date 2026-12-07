@@ -110,7 +110,7 @@ Fit separately on two random halves, both used to classify everyone; adjusted Ra
 matched one-to-one to its closest full-sample segment and the membership overlap (Jaccard) recorded. Reading
 (Hennig 2007): < 0.5 dissolved, 0.6–0.75 a real pattern, > 0.75 stable.
 
-| Segment (draft label) | Mean Jaccard | Lowest | Runs below 0.5 | Verdict |
+| Segment | Mean Jaccard | Lowest | Runs below 0.5 | Verdict |
 |---|---|---|---|---|
 | S4 Healthy home cooks | 0.89 | 0.84 | 0 of 10 | Stable |
 | S1 Easygoing diners-out | 0.83 | 0.76 | 0 of 10 | Stable |
