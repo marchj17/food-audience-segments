@@ -28,9 +28,11 @@ everyone = pd.Series(True, index=df.index)
 # "no answer" (99) counted in the base, as validated in scripts/02_reproduce_pew.py.
 ROWS = [("Food attitudes & behaviors (segmentation items)", label, df[item].notna(), df[item].isin(lv), MAIN)
         for item, (lv, label) in HIGH.items()]
-# second cut on taste, cited by the Takeout regulars persona; own section so the trait heatmap ignores it
+# second cuts cited by the Takeout regulars persona; own section so the trait heatmap ignores them
 ROWS += [("Extra cuts (not segmentation items)", "Taste very/extremely important", df.imp_taste.notna(),
-          df.imp_taste.isin([4, 5]), MAIN)]
+          df.imp_taste.isin([4, 5]), MAIN),
+         ("Extra cuts (not segmentation items)", "Diet not too/not at all healthy", df.diet_healthy.notna(),
+          df.diet_healthy.isin([1, 2]), MAIN)]
 ROWS += [
     ("Demographics", "Ages 18-29", everyone, df.F_AGECAT == 1, MAIN),
     ("Demographics", "Ages 30-49", everyone, df.F_AGECAT == 2, MAIN),

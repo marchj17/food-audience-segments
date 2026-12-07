@@ -3,10 +3,10 @@
 **13% of U.S. adults** (±1.0 points, 95% margin) · 575 respondents · **the least stable segment** (mean Jaccard 0.74; in 1 of 10 half-sample refits it largely dissolved, at 0.39). Treat its edges as soft.
 
 ## What they believe
+- They say their diet isn't healthy: 78% call it not too or not at all healthy (all adults: 20%), one of the two largest gaps in the study. Only 5% call it very or extremely healthy (all adults: 21%).
 - Health is not the priority: 17% call it very or extremely important (all adults: 53%).
 - 22% are very or extremely confident they know what's healthy (all adults: 49%).
 - 39% say healthy food is easy to find nearby (all adults: 65%).
-- 5% describe their diet as very or extremely healthy (all adults: 21%).
 - Convenience counts more: 60% call it very or extremely important (all adults: 47%).
 - Taste is split, not simply stronger: 44% call it extremely important (all adults: 33%), yet only 66% call it very or extremely important (all adults: 83%), the lowest of any segment.
 
