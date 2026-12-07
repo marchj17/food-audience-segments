@@ -101,3 +101,21 @@ Fit separately on two random halves, both used to classify everyone; adjusted Ra
 | Very/extremely confident what's healthy | 49 | 22 | 41 | 30 | 65 | 83 |
 | Easy to find healthy food nearby | 65 | 39 | 74 | 50 | 62 | 88 |
 | Food prices make eating healthy a lot harder | 32 | 36 | 5 | 63 | 56 | 11 |
+
+### Decision: 5 segments (John, 2026-12-07)
+
+### Per-segment stability, 5 segments (`scripts/segment_stability.py`)
+
+5 random half-splits × 2 halves = 10 refits (10 random starts each). Each refit classifies everyone; each segment is
+matched one-to-one to its closest full-sample segment and the membership overlap (Jaccard) recorded. Reading
+(Hennig 2007): < 0.5 dissolved, 0.6–0.75 a real pattern, > 0.75 stable.
+
+| Segment (draft label) | Mean Jaccard | Lowest | Runs below 0.5 | Verdict |
+|---|---|---|---|---|
+| S4 Healthy home cooks | 0.89 | 0.84 | 0 of 10 | Stable |
+| S1 Easygoing diners-out | 0.83 | 0.76 | 0 of 10 | Stable |
+| S3 Everything-matters enthusiasts | 0.82 | 0.77 | 0 of 10 | Stable |
+| S2 Squeezed home cooks | 0.80 | 0.59 | 0 of 10 | Stable |
+| S0 Takeout regulars | 0.74 | 0.39 | 1 of 10 | Real pattern; least stable. Report with that caveat |
+
+All five pass (none falls apart in most runs), so all five are reported.
