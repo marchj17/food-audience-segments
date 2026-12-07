@@ -39,7 +39,7 @@ Full profiles (demographics, social media, lifestyle) are in `docs/segment-profi
 
 1. **Takeout regulars are the least stable segment.** In 1 of 10 half-sample refits it largely dissolved (Jaccard 0.39). The pattern is real in most runs, but its edges are soft.
 2. **Everything-matters enthusiasts partly reflect answer style.** On four health-talk items unrelated to food choices, they answered "extremely often" 15% of the time, against 8% for all adults. Some of their "everything matters" ratings are likely a habit of using the top of every scale.
-3. **Media coverage is thin.** The public W164 file measures six social platforms (Facebook, YouTube, X, TikTok, Threads, Bluesky), how often people are online, and the device used to take the survey. Instagram, TV, streaming, podcasts and news sources are not in it.
+3. **Media coverage is thin.** The public W164 file measures six social platforms (Facebook, YouTube, X, TikTok, Threads, Bluesky), how often people are online, and the device used to take the survey. Instagram was not asked in this wave (the questionnaire skips it), and TV, streaming, podcasts and news sources are not covered.
 4. **Segments are probabilistic.** Each respondent is assigned to their most likely segment; average assignment certainty (entropy) is about 0.71. Probability-weighted sizes agree with the counts here within 0.7 points.
 
 ---

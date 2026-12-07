@@ -53,7 +53,7 @@ ROWS += [
     ("Media & tech", "Uses X (formerly Twitter)", df.SMUSE_c_W164.notna(), df.SMUSE_c_W164 == 1, SOCIAL),
     ("Media & tech", "Uses TikTok", df.SMUSE_i_W164.notna(), df.SMUSE_i_W164 == 1, SOCIAL),
     ("Media & tech", "Uses Threads (Form 1 only)", df.SMUSE_o_W164.notna(), df.SMUSE_o_W164 == 1, SOCIAL),
-    ("Media & tech", "Uses Bluesky (Form 1 only)", df.SMUSE_p_W164.notna(), df.SMUSE_p_W164 == 1, SOCIAL),
+    ("Media & tech", "Uses Bluesky (Form 2 only)", df.SMUSE_p_W164.notna(), df.SMUSE_p_W164 == 1, SOCIAL),
     ("Media & tech", "Facebook several times a day", everyone, df.SMFREQ_a_W164 == 1, SOCIAL),
     ("Media & tech", "YouTube several times a day", everyone, df.SMFREQ_b_W164 == 1, SOCIAL),
     ("Media & tech", "TikTok several times a day", everyone, df.SMFREQ_i_W164 == 1, SOCIAL),

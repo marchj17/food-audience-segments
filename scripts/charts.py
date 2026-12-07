@@ -96,5 +96,5 @@ for ax, p in zip(axes, platforms):
         ax.spines[side].set_visible(False)
 axes[0].invert_yaxis()  # y is shared, so invert once (inverting per panel cancels out)
 finish(fig, "outputs/charts/platform_use.png", "Where each segment is on social media",
-       "% who ever use each platform (Pew's social media weight). Dashed line = all adults. Instagram not in the "
-       "public data.")
+       "% who ever use each platform (Pew's social media weight). Dashed line = all adults. Instagram was not asked "
+       "in this wave.")

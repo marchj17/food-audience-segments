@@ -59,7 +59,7 @@ Margin of error at 95% confidence, using Pew's approach (sampling error adjusted
 | Uses X (formerly Twitter) | 21 | 17 | 21 | 21 | 28 | 24 |
 | Uses TikTok | 36 | 22 | 46 | 30 | 50 | 47 |
 | Uses Threads (Form 1 only) | 8 | 7 | 8 | 7 | 13 | 11 |
-| Uses Bluesky (Form 1 only) | 4 | 4 | 4 | 4 | 6 | 3 |
+| Uses Bluesky (Form 2 only) | 4 | 4 | 4 | 4 | 6 | 3 |
 | Facebook several times a day | 37 | 29 | 43 | 35 | 41 | 45 |
 | YouTube several times a day | 33 | 28 | 36 | 27 | 38 | 41 |
 | TikTok several times a day | 19 | 10 | 24 | 15 | 27 | 23 |
