@@ -1,5 +1,8 @@
 # Phase 1: Choosing the Pew ATP wave
 
+**Decision (2026-12-07): John chose W164 (food & eating, Feb 2025).** Chosen over the recommended W165.
+Known limit: ~11 core food items, so plan for 3–4 segments.
+
 Data source: Pew Research Center, American Trends Panel. This comparison is based on Pew's public dataset pages,
 questionnaires/toplines and methodology statements (links at the bottom). Item counts come from the published
 questionnaires/toplines; the downloaded datasets may contain more items ("part of a larger survey"), so counts are a

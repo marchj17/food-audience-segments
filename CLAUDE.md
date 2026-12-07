@@ -74,4 +74,4 @@ Starting candidates to evaluate (confirm topics and contents from the codebooks)
 7. **Case study and README** (stretch: explorer).
 
 ## Current status
-Phase 0 hasn't started yet.
+Phase 0 done. Phase 1 decided (2026-12-07): **ATP Wave 164** (Feb 24–Mar 2, 2025), segmenting on its food & eating items, profiling with its social media items. See `docs/wave-comparison.md`. Next: John downloads W164 and reads the terms; then `docs/data-terms.md`.
