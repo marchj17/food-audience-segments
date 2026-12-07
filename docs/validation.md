@@ -51,3 +51,53 @@ Script: `scripts/recode.py` (asserts that only `99`s become missing and that eve
 - Known weak items: `imp_taste` (83% extremely/very important) separates little. Kept for now; the Phase 3 candidate
   solutions will show whether it adds anything.
 - No respondent-level files are committed. `data/processed/` is git-ignored for any saved segment assignments.
+
+## Phase 3: latent class analysis (2026-12-07)
+
+Method: StepMix 3.0.0, `measurement="categorical_nan"` (keeps respondents with missing answers), fit with
+`WEIGHT_W164`, 20 random starts, seed 42. Rare end categories (<3% weighted) merged into their neighbor first
+(`scripts/lca.py` prints the merges). Caveat: StepMix's BIC/SABIC use the unweighted likelihood of a weighted fit,
+so fit statistics are a guide, not proof.
+
+### Fit by number of segments (`scripts/lca.py`)
+
+| Segments | BIC | SABIC | Entropy | Smallest (weighted %) | Smallest (n) |
+|---|---|---|---|---|---|
+| 1 | 138,020 | 138,197 | — | 100.0 | 5,123 |
+| 2 | 134,696 | 135,056 | 0.66 | 44.3 | 2,377 |
+| 3 | 133,162 | 133,704 | 0.71 | 18.2 | 890 |
+| 4 | 132,531 | 133,255 | 0.71 | 13.3 | 658 |
+| 5 | 131,921 | 132,827 | 0.71 | 9.9 | 489 |
+| 6 | 131,709 | **132,798** | 0.72 | 5.9 | 252 |
+| 7 | 131,684 | 132,955 | 0.71 | 5.4 | 231 |
+
+BIC flattens after 6; SABIC is lowest at 6. Entropy ~0.71 = segments overlap somewhat (not crisp).
+
+### Split-half stability (`scripts/candidates.py`)
+
+Fit separately on two random halves, both used to classify everyone; adjusted Rand index (ARI) between the two
+(1 = identical, 0 = chance). 3 splits, 10 random starts per half.
+
+| Segments | Split 1 | Split 2 | Split 3 | Mean |
+|---|---|---|---|---|
+| 4 | 0.40 | 0.77 | 0.34 | 0.51 (erratic) |
+| 5 | 0.65 | 0.60 | 0.54 | **0.60** |
+| 6 | 0.67 | 0.47 | 0.50 | 0.54 |
+
+### 5-segment candidate profile (weighted % of each segment; full tables for 4 and 6 in `scripts/candidates.py` output)
+
+| | Total | S0 | S1 | S2 | S3 | S4 |
+|---|---|---|---|---|---|---|
+| Weighted share % | 100 | 13 | 24 | 28 | 10 | 26 |
+| Respondents (n) | 5,123 | 575 | 1,288 | 1,370 | 489 | 1,401 |
+| Diet very/extremely healthy | 21 | 5 | 3 | 2 | 27 | 64 |
+| Cost very/extremely important | 62 | 55 | 28 | 93 | 99 | 48 |
+| Convenience very/extremely important | 47 | 60 | 29 | 56 | 81 | 33 |
+| Taste extremely important | 33 | 44 | 19 | 26 | 91 | 25 |
+| Health very/extremely important | 53 | 17 | 25 | 47 | 82 | 91 |
+| Home-cooked meal every day | 52 | 9 | 35 | 53 | 65 | 82 |
+| Restaurant weekly or more | 31 | 44 | 48 | 20 | 23 | 25 |
+| Delivery/takeout weekly or more | 37 | 62 | 50 | 31 | 31 | 20 |
+| Very/extremely confident what's healthy | 49 | 22 | 41 | 30 | 65 | 83 |
+| Easy to find healthy food nearby | 65 | 39 | 74 | 50 | 62 | 88 |
+| Food prices make eating healthy a lot harder | 32 | 36 | 5 | 63 | 56 | 11 |
