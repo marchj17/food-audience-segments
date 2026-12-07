@@ -119,3 +119,27 @@ matched one-to-one to its closest full-sample segment and the membership overlap
 | S0 Takeout regulars | 0.74 | 0.39 | 1 of 10 | Real pattern; least stable. Report with that caveat |
 
 All five pass (none falls apart in most runs), so all five are reported.
+
+## Phase 4: sizing, profiles and automated checks (2026-12-07)
+
+Script: `scripts/profiles.py` → `docs/segment-profiles.md` (aggregated only). All checks are asserts; the script stops
+if any fails.
+
+**Automated checks (accuracy check 2), all passed:**
+- `WEIGHT_W164` and `WEIGHT_W164_SOCIALMEDIA` each sum to 5,123.
+- Kish design effect 1.26 reproduces Pew's published full-sample margin (±1.5), so segment margins use it.
+- Segment shares add to 100.0%.
+- Smallest segment: 489 respondents (minimum 150).
+- Only Pew's `99` codes are missing in segmentation items.
+- Profile bases follow Pew's toplines; ChatGPT use (Form 1 base) reproduces Pew's 34%.
+- No profile cell rests on fewer than 150 respondents (0 suppressed).
+- Refitting the 5-segment model reproduces every saved assignment. Mean probability of belonging to one's own segment:
+  0.79–0.87.
+
+**Sizes:** Healthy home cooks 25.6% (±1.3), Squeezed home cooks 27.8% (±1.4), Easygoing diners-out 23.7% (±1.3),
+Takeout regulars 13.0% (±1.0), Everything-matters enthusiasts 9.9% (±0.9). Probability-weighted shares agree within
+0.7 points.
+
+**Answer-style finding:** Everything-matters enthusiasts pick "extremely often" on unrelated health-topic questions
+about twice as often as everyone else (15% of answers vs. 8%). Part of this segment's "everything matters" profile is a
+general habit of using the top of rating scales. Personas must say so and avoid over-reading its food intensity.
