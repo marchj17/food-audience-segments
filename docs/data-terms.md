@@ -1,6 +1,6 @@
 # Data terms: Pew ATP Wave 164
 
-**Status: draft. John to read the source terms and confirm this summary.**
+**Status: confirmed by John on 2026-12-07.**
 
 ## Which terms apply
 - To download W164, John checked: "I have read and agree to the Terms of Use and Privacy Policy governing access to
@@ -36,6 +36,6 @@
 > Research Center bears no responsibility for the analyses or interpretations of the data presented here.
 
 ## Confirmation
-- [ ] John read https://www.pewresearch.org/about/terms-and-conditions/ (Sections 1, 2, 4, 13, 14) and agrees with this
+- [x] John read https://www.pewresearch.org/about/terms-and-conditions/ (Sections 1, 2, 4, 13, 14) and agrees with this
       summary.
 - [ ] (Optional) Pew replied about ATP-specific terms. Record the date and answer here.
