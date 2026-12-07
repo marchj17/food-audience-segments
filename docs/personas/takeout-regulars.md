@@ -7,7 +7,8 @@
 - 22% are very or extremely confident they know what's healthy (all adults: 49%).
 - 39% say healthy food is easy to find nearby (all adults: 65%).
 - 5% describe their diet as very or extremely healthy (all adults: 21%).
-- Taste and convenience count more: 44% call taste extremely important (all adults: 33%); 60% call convenience very or extremely important (all adults: 47%).
+- Convenience counts more: 60% call it very or extremely important (all adults: 47%).
+- Taste is split, not simply stronger: 44% call it extremely important (all adults: 33%), yet only 66% call it very or extremely important (all adults: 83%), the lowest of any segment.
 
 ## How they behave
 - Delivery and takeout are routine: 62% get it weekly or more (all adults: 37%).
@@ -26,7 +27,7 @@
 - Not measured: Instagram, delivery apps, streaming.
 
 ## What to say / what to avoid *(our interpretation, not data)*
-- **Say:** taste and ease first, in short mobile-first formats. If there's a health angle, make it effortless and tasty, since few say they know what's healthy or can find it.
+- **Say:** ease first, in short mobile-first formats. Taste can win the large minority who rate it extremely important, but don't assume it moves the whole group. If there's a health angle, make it effortless, since few say they know what's healthy or can find it.
 - **Avoid:** guilt or "you should cook more" framing. Avoid assuming price is the main lever: 55% call cost very or extremely important (all adults: 62%), a leaning below average.
 
 ## Why this matters for brands *(our interpretation)*

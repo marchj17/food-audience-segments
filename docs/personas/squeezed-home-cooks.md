@@ -20,8 +20,8 @@
 - Leanings: 25% are college graduates (all adults: 34%); 56% are women (all adults: 51%).
 
 ## Where to reach them
-- TikTok: 46% use it (all adults: 36%).
-- Leanings: 24% use TikTok several times a day (all adults: 19%); 75% took the survey on a phone (all adults: 69%).
+- No platform gap reaches the 10-point bar.
+- Leanings: 46% use TikTok (all adults: 36%), just under the bar; 24% use TikTok several times a day (all adults: 19%); 75% took the survey on a phone (all adults: 69%).
 - Facebook (75%) and YouTube (88%) reach them at or slightly above the national level (all adults: 71% and 84%).
 - Not measured: Instagram, TV, store circulars, retail apps.
 

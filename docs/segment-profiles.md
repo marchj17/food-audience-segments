@@ -33,6 +33,8 @@ Margin of error at 95% confidence, using Pew's approach (sampling error adjusted
 | Very/extremely confident what's healthy | 49 | 83 | 30 | 41 | 22 | 65 |
 | Easy to find healthy food nearby | 65 | 88 | 50 | 74 | 39 | 62 |
 | Food prices make eating healthy a lot harder | 32 | 11 | 63 | 5 | 36 | 56 |
+| **Extra cuts (not segmentation items)** | | | | | | |
+| Taste very/extremely important | 83 | 84 | 90 | 77 | 66 | 95 |
 | **Demographics** | | | | | | |
 | Ages 18-29 | 20 | 13 | 22 | 18 | 34 | 18 |
 | Ages 30-49 | 33 | 27 | 38 | 30 | 36 | 41 |
@@ -79,7 +81,7 @@ Margin of error at 95% confidence, using Pew's approach (sampling error adjusted
 
 **Easygoing diners-out:** Cost very/extremely important 28% vs 62% (-34); Health very/extremely important 25% vs 53% (-28); Food prices make eating healthy a lot harder 5% vs 32% (-27); Diet very/extremely healthy 3% vs 21% (-18); Convenience very/extremely important 29% vs 47% (-18); Home-cooked meal every day 35% vs 52% (-16)
 
-**Takeout regulars:** Home-cooked meal every day 9% vs 52% (-42); Health very/extremely important 17% vs 53% (-36); Very/extremely confident what's healthy 22% vs 49% (-26); Easy to find healthy food nearby 39% vs 65% (-26); Delivery/takeout weekly or more 62% vs 37% (+25); Diet very/extremely healthy 5% vs 21% (-16)
+**Takeout regulars:** Home-cooked meal every day 9% vs 52% (-42); Health very/extremely important 17% vs 53% (-36); Very/extremely confident what's healthy 22% vs 49% (-26); Easy to find healthy food nearby 39% vs 65% (-26); Delivery/takeout weekly or more 62% vs 37% (+25); Taste very/extremely important 66% vs 83% (-17)
 
 **Everything-matters enthusiasts:** Taste extremely important 91% vs 33% (+58); Cost very/extremely important 99% vs 62% (+37); Convenience very/extremely important 81% vs 47% (+34); Health very/extremely important 82% vs 53% (+30); Food prices make eating healthy a lot harder 56% vs 32% (+24); Very/extremely confident what's healthy 65% vs 49% (+16)
 

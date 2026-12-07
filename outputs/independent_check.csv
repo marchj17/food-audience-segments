@@ -1,0 +1,132 @@
+segment,measure,pct,moe,moe_within,n,diff_vs_all
+Healthy home cooks,Share of adults,25.63,1.34,2.94,1401,
+Squeezed home cooks,Share of adults,27.84,1.38,2.97,1370,
+Easygoing diners-out,Share of adults,23.66,1.31,3.07,1288,
+Takeout regulars,Share of adults,12.98,1.03,4.59,575,
+Everything-matters enthusiasts,Share of adults,9.89,0.92,4.98,489,
+All adults,Diet extremely/very healthy,20.76,,,5117,0.0
+Healthy home cooks,Diet extremely/very healthy,64.01,,,1401,43.25
+Squeezed home cooks,Diet extremely/very healthy,1.62,,,1367,-19.14
+Easygoing diners-out,Diet extremely/very healthy,2.54,,,1288,-18.22
+Takeout regulars,Diet extremely/very healthy,4.58,,,575,-16.18
+Everything-matters enthusiasts,Diet extremely/very healthy,27.3,,,486,6.54
+All adults,Diet not too/not at all healthy,19.87,,,5117,0.0
+Healthy home cooks,Diet not too/not at all healthy,0.0,,,1401,-19.87
+Squeezed home cooks,Diet not too/not at all healthy,21.56,,,1367,1.7
+Easygoing diners-out,Diet not too/not at all healthy,8.54,,,1288,-11.33
+Takeout regulars,Diet not too/not at all healthy,78.39,,,575,58.52
+Everything-matters enthusiasts,Diet not too/not at all healthy,16.84,,,486,-3.03
+All adults,Cost extremely/very important,61.77,,,5118,0.0
+Healthy home cooks,Cost extremely/very important,48.13,,,1400,-13.64
+Squeezed home cooks,Cost extremely/very important,92.96,,,1368,31.19
+Easygoing diners-out,Cost extremely/very important,28.23,,,1288,-33.54
+Takeout regulars,Cost extremely/very important,55.02,,,573,-6.75
+Everything-matters enthusiasts,Cost extremely/very important,98.63,,,489,36.86
+All adults,Convenience extremely/very important,46.63,,,5117,0.0
+Healthy home cooks,Convenience extremely/very important,32.71,,,1400,-13.91
+Squeezed home cooks,Convenience extremely/very important,56.25,,,1370,9.62
+Easygoing diners-out,Convenience extremely/very important,28.96,,,1288,-17.67
+Takeout regulars,Convenience extremely/very important,59.73,,,572,13.11
+Everything-matters enthusiasts,Convenience extremely/very important,80.84,,,487,34.22
+All adults,Taste extremely/very important,82.68,,,5118,0.0
+Healthy home cooks,Taste extremely/very important,83.78,,,1401,1.1
+Squeezed home cooks,Taste extremely/very important,89.63,,,1369,6.95
+Easygoing diners-out,Taste extremely/very important,77.3,,,1288,-5.38
+Takeout regulars,Taste extremely/very important,65.7,,,572,-16.98
+Everything-matters enthusiasts,Taste extremely/very important,95.3,,,488,12.62
+All adults,Taste extremely important,32.88,,,5118,0.0
+Healthy home cooks,Taste extremely important,25.08,,,1401,-7.8
+Squeezed home cooks,Taste extremely important,26.22,,,1369,-6.67
+Easygoing diners-out,Taste extremely important,19.1,,,1288,-13.79
+Takeout regulars,Taste extremely important,43.63,,,572,10.75
+Everything-matters enthusiasts,Taste extremely important,90.91,,,488,58.03
+All adults,Health extremely/very important,52.53,,,5117,0.0
+Healthy home cooks,Health extremely/very important,91.38,,,1401,38.85
+Squeezed home cooks,Health extremely/very important,46.51,,,1369,-6.02
+Easygoing diners-out,Health extremely/very important,24.59,,,1285,-27.94
+Takeout regulars,Health extremely/very important,16.64,,,573,-35.89
+Everything-matters enthusiasts,Health extremely/very important,82.39,,,489,29.86
+All adults,Home-cooked meal every day,51.55,,,5121,0.0
+Healthy home cooks,Home-cooked meal every day,81.91,,,1400,30.36
+Squeezed home cooks,Home-cooked meal every day,52.68,,,1370,1.13
+Easygoing diners-out,Home-cooked meal every day,35.08,,,1287,-16.47
+Takeout regulars,Home-cooked meal every day,9.28,,,575,-42.27
+Everything-matters enthusiasts,Home-cooked meal every day,64.61,,,489,13.06
+All adults,Eat at restaurant weekly or more,31.43,,,5121,0.0
+Healthy home cooks,Eat at restaurant weekly or more,24.89,,,1401,-6.53
+Squeezed home cooks,Eat at restaurant weekly or more,20.27,,,1370,-11.15
+Easygoing diners-out,Eat at restaurant weekly or more,47.87,,,1287,16.45
+Takeout regulars,Eat at restaurant weekly or more,44.48,,,574,13.05
+Everything-matters enthusiasts,Eat at restaurant weekly or more,23.33,,,489,-8.09
+All adults,Eat at restaurant a few times a year or never,34.94,,,5121,0.0
+Healthy home cooks,Eat at restaurant a few times a year or never,38.59,,,1401,3.65
+Squeezed home cooks,Eat at restaurant a few times a year or never,44.28,,,1370,9.34
+Easygoing diners-out,Eat at restaurant a few times a year or never,17.1,,,1287,-17.83
+Takeout regulars,Eat at restaurant a few times a year or never,29.58,,,574,-5.36
+Everything-matters enthusiasts,Eat at restaurant a few times a year or never,48.83,,,489,13.89
+All adults,Delivery/takeout weekly or more,37.02,,,5118,0.0
+Healthy home cooks,Delivery/takeout weekly or more,20.33,,,1400,-16.7
+Squeezed home cooks,Delivery/takeout weekly or more,31.26,,,1369,-5.76
+Easygoing diners-out,Delivery/takeout weekly or more,50.47,,,1286,13.45
+Takeout regulars,Delivery/takeout weekly or more,62.31,,,574,25.29
+Everything-matters enthusiasts,Delivery/takeout weekly or more,31.24,,,489,-5.78
+All adults,Delivery/takeout a few times a year or never,33.17,,,5118,0.0
+Healthy home cooks,Delivery/takeout a few times a year or never,51.83,,,1400,18.66
+Squeezed home cooks,Delivery/takeout a few times a year or never,30.68,,,1369,-2.49
+Easygoing diners-out,Delivery/takeout a few times a year or never,18.95,,,1286,-14.22
+Takeout regulars,Delivery/takeout a few times a year or never,20.52,,,574,-12.65
+Everything-matters enthusiasts,Delivery/takeout a few times a year or never,42.33,,,489,9.17
+All adults,Extremely/very confident knowing what's healthy,48.77,,,5118,0.0
+Healthy home cooks,Extremely/very confident knowing what's healthy,83.16,,,1400,34.39
+Squeezed home cooks,Extremely/very confident knowing what's healthy,30.26,,,1369,-18.51
+Easygoing diners-out,Extremely/very confident knowing what's healthy,41.18,,,1287,-7.6
+Takeout regulars,Extremely/very confident knowing what's healthy,22.38,,,574,-26.39
+Everything-matters enthusiasts,Extremely/very confident knowing what's healthy,64.53,,,488,15.76
+All adults,Healthy food very/somewhat easy to find nearby,65.3,,,5082,0.0
+Healthy home cooks,Healthy food very/somewhat easy to find nearby,88.36,,,1390,23.06
+Squeezed home cooks,Healthy food very/somewhat easy to find nearby,49.61,,,1363,-15.69
+Easygoing diners-out,Healthy food very/somewhat easy to find nearby,74.19,,,1279,8.89
+Takeout regulars,Healthy food very/somewhat easy to find nearby,39.35,,,565,-25.95
+Everything-matters enthusiasts,Healthy food very/somewhat easy to find nearby,62.29,,,485,-3.01
+All adults,Healthy food somewhat/very difficult to find nearby,13.36,,,5082,0.0
+Healthy home cooks,Healthy food somewhat/very difficult to find nearby,5.92,,,1390,-7.43
+Squeezed home cooks,Healthy food somewhat/very difficult to find nearby,19.64,,,1363,6.28
+Easygoing diners-out,Healthy food somewhat/very difficult to find nearby,2.22,,,1279,-11.14
+Takeout regulars,Healthy food somewhat/very difficult to find nearby,26.97,,,565,13.62
+Everything-matters enthusiasts,Healthy food somewhat/very difficult to find nearby,23.82,,,485,10.46
+All adults,Food prices make eating healthy a lot harder,31.8,,,5072,0.0
+Healthy home cooks,Food prices make eating healthy a lot harder,11.31,,,1389,-20.48
+Squeezed home cooks,Food prices make eating healthy a lot harder,62.81,,,1359,31.01
+Easygoing diners-out,Food prices make eating healthy a lot harder,5.07,,,1274,-26.73
+Takeout regulars,Food prices make eating healthy a lot harder,35.84,,,564,4.04
+Everything-matters enthusiasts,Food prices make eating healthy a lot harder,56.1,,,486,24.3
+All adults,Food prices make eating healthy harder (a lot or a little),70.09,,,5072,0.0
+Healthy home cooks,Food prices make eating healthy harder (a lot or a little),56.02,,,1389,-14.07
+Squeezed home cooks,Food prices make eating healthy harder (a lot or a little),96.42,,,1359,26.33
+Easygoing diners-out,Food prices make eating healthy harder (a lot or a little),52.72,,,1274,-17.37
+Takeout regulars,Food prices make eating healthy harder (a lot or a little),62.81,,,564,-7.28
+Everything-matters enthusiasts,Food prices make eating healthy harder (a lot or a little),83.37,,,486,13.28
+All adults,Uses Facebook,70.97,,,5114,0.0
+Healthy home cooks,Uses Facebook,63.33,,,1399,-7.64
+Squeezed home cooks,Uses Facebook,74.62,,,1369,3.65
+Easygoing diners-out,Uses Facebook,70.42,,,1285,-0.55
+Takeout regulars,Uses Facebook,73.66,,,573,2.69
+Everything-matters enthusiasts,Uses Facebook,78.02,,,488,7.05
+All adults,Uses YouTube,84.32,,,5116,0.0
+Healthy home cooks,Uses YouTube,80.57,,,1399,-3.75
+Squeezed home cooks,Uses YouTube,88.01,,,1369,3.68
+Easygoing diners-out,Uses YouTube,82.77,,,1287,-1.55
+Takeout regulars,Uses YouTube,86.21,,,572,1.89
+Everything-matters enthusiasts,Uses YouTube,84.79,,,489,0.47
+All adults,Uses X,21.12,,,5107,0.0
+Healthy home cooks,Uses X,16.59,,,1399,-4.53
+Squeezed home cooks,Uses X,21.22,,,1361,0.1
+Easygoing diners-out,Uses X,21.11,,,1286,-0.01
+Takeout regulars,Uses X,27.94,,,573,6.82
+Everything-matters enthusiasts,Uses X,23.61,,,488,2.49
+All adults,Uses TikTok,36.61,,,5104,0.0
+Healthy home cooks,Uses TikTok,21.65,,,1398,-14.95
+Squeezed home cooks,Uses TikTok,46.11,,,1360,9.5
+Easygoing diners-out,Uses TikTok,29.86,,,1284,-6.75
+Takeout regulars,Uses TikTok,49.7,,,574,13.09
+Everything-matters enthusiasts,Uses TikTok,47.2,,,488,10.59
