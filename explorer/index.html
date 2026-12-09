@@ -139,6 +139,7 @@
   .db .span { top: 9px; height: 2px; background: var(--n2); }
   .db .tk { top: 2px; width: 2px; height: 16px; margin-left: -1px; background: var(--ink); }
   .db .dot { top: 5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 2px var(--card); }
+  .db .dot.up { background: var(--orange); } .db .dot.down { background: var(--teal); } .db .dot.same { background: var(--ink3); }
   .tag { font-size: 12px; color: var(--ink3); margin-left: 4px; }
   .tag.clear { color: var(--ink); font-weight: 500; }
 
@@ -243,6 +244,7 @@
         <label><input type="checkbox" id="clear-only"> Only clear differences (10+ points)</label>
       </div>
     </div>
+    <p class="muted" style="margin-top:4px">Dot = this segment: orange if 5+ points above all adults, teal if 5+ below, gray if within 5. Line = all adults.</p>
     <table class="full">
       <thead><tr><th scope="col">Trait</th><th scope="col" class="chart-h mono">0–100%</th>
         <th scope="col" class="num" id="th-seg">Segment</th><th scope="col" class="num">All adults</th><th scope="col" class="num">Gap (points)</th></tr></thead>
@@ -468,7 +470,7 @@ function renderHeat() {
 function dumbbell(segV, tot) {  // HTML, not a stretched SVG, so the dot stays round at any width
   return `<div class="db" aria-hidden="true"><span class="trk"></span>
     <span class="span" style="left:${Math.min(segV, tot)}%;width:${Math.abs(segV - tot)}%"></span>
-    <span class="tk" style="left:${tot}%"></span><span class="dot" style="left:${segV}%"></span></div>`;
+    <span class="tk" style="left:${tot}%"></span><span class="dot ${segV - tot >= 5 ? "up" : segV - tot <= -5 ? "down" : "same"}" style="left:${segV}%"></span></div>`;  // same 5-point line as "leaning"
 }
 function renderTable() {
   $("th-seg").textContent = state.seg;
