@@ -14,7 +14,7 @@ An audience segmentation built from Pew Research Center's American Trends Panel 
 
 ## Start here
 - **[Case study](docs/case-study.md):** the problem, method, how the number of segments was chosen, validation and limitations.
-- **[Segment explorer](explorer/index.html):** download the repo and open `explorer/index.html` in a browser. Pick a segment to compare it with all adults on all 47 traits. It shows aggregated results only.
+- **[Segment explorer](explorer/index.html):** download the repo and open `explorer/index.html` in a browser. It has five linked views: a 100-square size grid, an animated chart of each segment's gaps from all adults, one trait compared across segments, a clickable heatmap of the food questions, and the full 47-trait table. It shows aggregated results only.
 - **[Segment overview](docs/segments.md):** sizes, defining traits and caveats.
 - **Personas:** one page per segment in [`docs/personas/`](docs/personas/).
 - **Full profiles:** [`docs/segment-profiles.md`](docs/segment-profiles.md) covers demographics, social media and lifestyle.

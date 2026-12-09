@@ -6,92 +6,249 @@
 <title>Food segments explorer · Pew ATP Wave 164</title>
 <style>
   :root {
-    --surface: #ffffff; --panel: #f7f7f7; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
-    --blue: #257de0; --blue-soft: #a9cbf3; --total: #191919; --focus: #257de0;
+    --bg: #f7f4ee; --card: #fdfbf7; --raised: #efe9df; --line: rgba(31,27,22,.08); --line2: rgba(31,27,22,.18);
+    --ink: #1f1b16; --ink2: #5e554a; --ink3: #7b7266;
+    --blue: #257de0; --blue-ink: #1b62b5; --red: #e04546; --n1: #ddd5c8; --n2: #cdc3b4;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --surface: #161616; --panel: #212121; --ink: #f0f0f0; --ink2: #a8a8a8; --grid: #2e2e2e; --axis: #4a4a4a;
-            --blue: #5b9cf0; --blue-soft: #2f5487; --total: #f0f0f0; }
+    :root { --bg: #161513; --card: #1c1a18; --raised: #262421; --line: rgba(239,233,222,.08); --line2: rgba(239,233,222,.18);
+            --ink: #efe9de; --ink2: #aaa398; --ink3: #8a847a; --blue: #5b9cf0; --blue-ink: #8ab8f5; --red: #f06a6b;
+            --n1: #3a3631; --n2: #48433c; }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--surface); color: var(--ink);
-         font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-  main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 48px; }
-  h1 { font-size: 24px; margin: 0 0 4px; }
-  h2 { font-size: 19px; margin: 0; }
-  .sub, .muted { color: var(--ink2); }
-  .sub { margin: 0 0 24px; }
-  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 24px; }
-  .card { text-align: left; background: var(--panel); color: var(--ink); border: 2px solid transparent;
-          border-radius: 8px; padding: 10px 12px; cursor: pointer; font: inherit; }
-  .card:hover { border-color: var(--axis); }
-  .card[aria-pressed="true"] { border-color: var(--blue); }
-  .card:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .card .name { font-weight: 600; display: block; }
-  .card .share { font-size: 22px; font-weight: 600; display: block; margin-top: 2px; }
-  .card .meta { font-size: 13px; color: var(--ink2); }
-  .seg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .caveat { border-left: 3px solid var(--axis); padding: 6px 12px; margin: 12px 0 0; color: var(--ink); background: var(--panel); }
-  .controls { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin: 20px 0 8px; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 1440px; margin: 0 auto; padding: 32px; }
+  h1 { font-size: 32px; line-height: 1.15; font-weight: 500; margin: 0; }
+  h2 { font-size: 22px; line-height: 1.2; font-weight: 500; margin: 0; }
+  h3 { font-size: 15px; font-weight: 500; margin: 0; }
+  p { margin: 0; }
+  .sub { color: var(--ink2); font-size: 16px; margin-top: 8px; max-width: 46rem; }
+  .muted { color: var(--ink3); font-size: 13px; }
+  .num, .mono { font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--mono); font-size: 12px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  a { color: var(--blue-ink); }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .top { display: grid; grid-template-columns: 340px 1fr; gap: 24px; margin-top: 32px; align-items: start; }
+  .lower { display: grid; grid-template-columns: minmax(340px, 1fr) 2fr; gap: 24px; margin-top: 24px; align-items: start; }
+
+  /* size grid + segment list (the selector) */
+  .waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 16px 0 8px; }
+  .sq { aspect-ratio: 1; border-radius: 4px; background: var(--n1); cursor: pointer; border: 0; padding: 0;
+        transition: background-color 300ms var(--ease), opacity 300ms var(--ease); }
+  .sq.alt { background: var(--n2); }
+  .sq.on { background: var(--blue); }
+  .waffle.hovering .sq:not(.hov):not(.on) { opacity: .45; }
+  .seglist { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; }
+  .seg { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; text-align: left;
+         padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; background: none; cursor: pointer;
+         transition: background-color 160ms var(--ease), border-color 160ms var(--ease); }
+  .seg:hover { background: var(--raised); }
+  .seg[aria-pressed="true"] { background: var(--raised); border-color: var(--line2); }
+  .seg .nm { font-weight: 500; }
+  .seg[aria-pressed="true"] .nm { color: var(--blue-ink); }
+  .seg .sh { font-size: 15px; font-weight: 500; text-align: right; }
+  .seg .mt { grid-column: 1 / -1; font-size: 12px; color: var(--ink3); }
+
+  /* segment header */
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .stats { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 12px; }
+  .stat .v { font-size: 28px; font-weight: 500; line-height: 1; }
+  .stat .l { font-size: 13px; color: var(--ink3); margin-top: 4px; }
+  .caveat { margin-top: 16px; padding: 8px 12px; border-left: 2px solid var(--ink3); background: var(--raised);
+            border-radius: 0 8px 8px 0; font-size: 14px; color: var(--ink2); }
+
+  /* segmented control */
+  .tabs { display: inline-flex; gap: 2px; padding: 2px; background: var(--raised); border-radius: 10px; }
+  .tabs button { white-space: nowrap; border: 0; background: none; padding: 4px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; color: var(--ink2);
+                 transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+  .tabs button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .chart-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 32px 0 12px; }
+
+  /* main gap chart */
+  .gap-axis, .grow { display: grid; grid-template-columns: minmax(160px, 34%) 1fr 132px; gap: 12px; align-items: center; }
+  .gap-axis { height: 24px; }
+  .gap-axis .plot { position: relative; height: 100%; }
+  .tick { position: absolute; top: 4px; transform: translateX(-50%); }
+  .gap-body { position: relative; transition: height 300ms var(--ease); }
+  .grow { position: absolute; left: 0; right: 0; height: 32px; cursor: pointer; border-radius: 6px;
+          transition: transform 450ms var(--ease), opacity 300ms var(--ease); }
+  .grow:hover { background: var(--raised); }
+  .grow .lab { font-size: 14px; padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plot { position: relative; height: 32px; }
+  .band { position: absolute; top: 0; bottom: 0; left: calc(50% - 50% * 10 / 60); width: calc(100% * 10 / 60); background: var(--raised); }
+  .zero { position: absolute; top: 0; bottom: 0; left: calc(50% - 1px); width: 2px; background: var(--ink); }
+  .bar { position: absolute; top: 9px; height: 14px; width: 50%; transition: transform 450ms var(--ease), opacity 450ms var(--ease); }
+  .bar.pos { left: 50%; transform-origin: left center; background: var(--blue); border-radius: 0 4px 4px 0; }
+  .bar.neg { right: 50%; transform-origin: right center; background: var(--red); border-radius: 4px 0 0 4px; }
+  .bar.soft { opacity: .38; }
+  .grow .val { text-align: right; padding-right: 8px; white-space: nowrap; }
+  .grow .val b { font-weight: 500; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink3); margin-top: 12px; align-items: center; }
+  .key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+
+  /* compare one trait */
+  select { font: inherit; font-size: 14px; padding: 4px 8px; background: var(--card); color: var(--ink);
+           border: 1px solid var(--line2); border-radius: 8px; max-width: 100%; }
+  .cmp { position: relative; margin-top: 32px; }
+  .crow { display: grid; grid-template-columns: 150px 1fr 48px; gap: 12px; align-items: center; height: 36px; }
+  .crow .nm { font-size: 14px; line-height: 1.15; }
+  .ctrack { position: relative; height: 16px; }
+  .cbar { position: absolute; inset: 0; transform-origin: left center; background: var(--n2); border-radius: 0 4px 4px 0;
+          transition: transform 450ms var(--ease), background-color 300ms var(--ease); }
+  .crow.sel .cbar { background: var(--blue); }
+  .crow.sel .nm { color: var(--blue-ink); font-weight: 500; }
+  .cline { position: absolute; top: -4px; bottom: 0; width: 2px; background: var(--ink); transition: left 0s; }
+  .cline-wrap { position: absolute; top: 0; bottom: 0; left: 162px; right: 60px; pointer-events: none;
+                transition: transform 450ms var(--ease); }
+  .cline-wrap .cline { left: 0; }
+  .cline-lab { position: absolute; top: -20px; transform: translateX(-50%); white-space: nowrap; }
+
+  /* heatmap */
+  .heat { width: 100%; border-collapse: separate; border-spacing: 2px; margin-top: 12px; table-layout: fixed; }
+  .heat th { font-weight: 400; font-size: 12px; color: var(--ink2); padding: 0; }
+  .heat thead th button, .heat tbody th button { border: 0; background: none; cursor: pointer; width: 100%; padding: 4px; border-radius: 6px;
+             text-align: inherit; line-height: 1.2; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+  .heat thead th button:hover, .heat tbody th button:hover { background: var(--raised); }
+  .heat thead th.sel button { color: var(--blue-ink); font-weight: 500; }
+  .heat tbody th { text-align: left; width: 40%; }
+  .heat tbody th.sel button { background: var(--raised); color: var(--ink); }
+  .heat td { text-align: center; height: 32px; border-radius: 4px; font-size: 13px; cursor: pointer;
+             transition: box-shadow 160ms var(--ease); }
+  .heat td.colsel { box-shadow: inset 0 0 0 2px var(--ink); }
+
+  /* full table */
+  .controls { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
   .controls label { color: var(--ink2); font-size: 14px; }
-  select { font: inherit; padding: 4px 6px; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 6px; }
-  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink2); margin: 4px 0 8px; align-items: center; }
-  .legend svg { vertical-align: middle; }
-  table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; font-size: 13px; font-weight: 600; color: var(--ink2); padding: 6px 8px; border-bottom: 1px solid var(--axis); }
-  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  td { padding: 5px 8px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
-  tr.section td { font-weight: 600; padding-top: 16px; border-bottom: 1px solid var(--axis); }
-  tr.trait:hover td { background: var(--panel); }
-  td.chart { width: 34%; min-width: 180px; }
-  .tag { font-size: 12px; color: var(--ink2); margin-left: 4px; }
-  .tag.clear { color: var(--ink); font-weight: 600; }
-  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 13px;
-         padding: 6px 9px; border-radius: 6px; display: none; max-width: 280px; z-index: 10; }
-  .notes { font-size: 13px; color: var(--ink2); margin-top: 28px; }
-  .notes li { margin: 3px 0; }
-  footer { font-size: 13px; color: var(--ink2); margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--grid); }
-  a { color: var(--blue); }
-  @media (max-width: 820px) { .cards { grid-template-columns: repeat(2, 1fr); } td.chart { display: none; } }
+  table.full { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .full th { text-align: left; font-size: 13px; font-weight: 500; color: var(--ink2); padding: 8px; border-bottom: 1px solid var(--line2); }
+  .full th.num, .full td.num { text-align: right; white-space: nowrap; }
+  .full td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: 14px; }
+  .full tr.section td { font-weight: 500; padding-top: 16px; border-bottom: 1px solid var(--line2); }
+  .full tr.trait:hover td { background: var(--raised); }
+  .full td.chart { width: 32%; min-width: 180px; }
+  .tag { font-size: 12px; color: var(--ink3); margin-left: 4px; }
+  .tag.clear { color: var(--ink); font-weight: 500; }
+
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.4;
+         padding: 8px 12px; border-radius: 8px; opacity: 0; max-width: 300px; z-index: 10; transition: opacity 160ms var(--ease); }
+  .notes { font-size: 13px; color: var(--ink2); margin: 24px 0 0; padding-left: 20px; }
+  .notes li { margin: 4px 0; }
+  footer { font-size: 13px; color: var(--ink3); margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+  .enter { animation: rise 400ms var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  @media (max-width: 960px) {
+    main { padding: 24px 16px; }
+    .top, .lower { grid-template-columns: 1fr; }
+    .gap-axis, .grow { grid-template-columns: 120px 1fr 96px; }
+    .grow .val .vs { display: none; }
+    .full td.chart, .full th.chart-h { display: none; }
+  }
+  @media (max-width: 600px) {
+    .gap-axis { display: none; }
+    .grow { grid-template-columns: 1fr 64px; grid-template-areas: "lab lab" "plot val"; height: 48px; row-gap: 0; }
+    .grow .lab { grid-area: lab; align-self: end; }
+    .grow .plot { grid-area: plot; height: 24px; }
+    .grow .bar { top: 5px; }
+    .grow .val { grid-area: val; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>Five food segments of U.S. adults</h1>
-  <p class="sub">Pick a segment to see how it compares with all adults on every measured trait. Weighted percentages; aggregated results only.</p>
+  <header>
+    <h1>Five food segments of U.S. adults</h1>
+    <p class="sub">How each segment thinks about food, who they are and where they spend time online, compared with all adults. Weighted survey results, aggregated only.</p>
+  </header>
 
-  <div class="cards" id="cards" role="group" aria-label="Choose a segment"></div>
+  <div class="top">
+    <!-- left rail: size grid + segment list -->
+    <section class="card" aria-labelledby="size-h">
+      <h3 id="size-h">Share of U.S. adults</h3>
+      <p class="muted" style="margin-top:4px">Each square is about 1% of adults. Pick a segment to explore it.</p>
+      <div class="waffle" id="waffle" aria-hidden="true"></div>
+      <ul class="seglist" id="seglist" aria-label="Choose a segment"></ul>
+      <p class="muted" style="margin-top:12px">Shares carry a 95% margin of error. Squares are rounded to total 100.</p>
+    </section>
 
-  <section aria-live="polite">
-    <div class="seg-head">
-      <h2 id="seg-name"></h2>
-      <a id="persona-link" href="#">Read the persona</a>
+    <!-- main: selected segment + gap chart -->
+    <section class="card" aria-live="polite">
+      <div class="head">
+        <h2 id="seg-name"></h2>
+        <a id="persona-link" href="#">Read the persona</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v num" id="st-share"></div><div class="l" id="st-share-l"></div></div>
+        <div class="stat"><div class="v num" id="st-n"></div><div class="l">respondents</div></div>
+        <div class="stat"><div class="v num" id="st-within"></div><div class="l">margin within the segment</div></div>
+        <div class="stat"><div class="v num" id="st-stab"></div><div class="l" id="st-stab-l"></div></div>
+      </div>
+      <p class="caveat" id="caveat" hidden></p>
+
+      <div class="chart-head">
+        <h3 id="gap-title">How far they are from all adults</h3>
+        <div class="tabs" id="tabs" role="group" aria-label="Trait group"></div>
+      </div>
+      <div class="gap-axis mono" aria-hidden="true">
+        <span></span>
+        <div class="plot" id="gap-ticks"></div>
+        <span style="text-align:right;padding-right:8px">gap</span>
+      </div>
+      <div class="gap-body" id="gap-body" role="list"></div>
+      <div class="legend">
+        <span><span class="key" style="background:var(--blue)"></span>Above all adults</span>
+        <span><span class="key" style="background:var(--red)"></span>Below all adults</span>
+        <span><span class="key" style="background:var(--raised);box-shadow:inset 0 0 0 1px var(--line2)"></span>Within 10 points: lighter bars, a leaning at most</span>
+        <span><span class="key" style="background:var(--ink);width:2px;border-radius:0"></span>All adults</span>
+        <span>Click a row to compare that trait across segments</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="lower">
+    <section class="card" aria-labelledby="cmp-h">
+      <h3 id="cmp-h">One trait across all five segments</h3>
+      <div style="margin-top:12px"><label class="sr" for="cmp-trait">Trait</label><select id="cmp-trait"></select></div>
+      <div class="cmp" id="cmp"></div>
+      <p class="muted" style="margin-top:12px" id="cmp-note"></p>
+    </section>
+
+    <section class="card" aria-labelledby="heat-h">
+      <h3 id="heat-h">The eleven food questions that define the segments</h3>
+      <p class="muted" style="margin-top:4px">% of each segment. Blue is above all adults, red below. Click a segment to select it, or a question to compare it.</p>
+      <table class="heat" id="heat"></table>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:24px" aria-labelledby="full-h">
+    <div class="chart-head" style="margin-top:0">
+      <h3 id="full-h">All 47 traits for <span id="full-seg"></span></h3>
+      <div class="controls">
+        <label>Show <select id="section"><option value="">All traits</option></select></label>
+        <label>Sort <select id="sort"><option value="order">Survey order</option><option value="gap">Biggest gap first</option></select></label>
+        <label><input type="checkbox" id="clear-only"> Only clear differences (10+ points)</label>
+      </div>
     </div>
-    <p class="muted" id="seg-meta" style="margin:4px 0 0"></p>
-    <p class="caveat" id="caveat" hidden></p>
+    <table class="full">
+      <thead><tr><th scope="col">Trait</th><th scope="col" class="chart-h mono">0–100%</th>
+        <th scope="col" class="num" id="th-seg">Segment</th><th scope="col" class="num">All adults</th><th scope="col" class="num">Gap (points)</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
   </section>
 
-  <div class="controls">
-    <label>Show <select id="section"><option value="">All traits</option></select></label>
-    <label>Sort <select id="sort"><option value="order">Survey order</option><option value="gap">Biggest gap first</option></select></label>
-    <label><input type="checkbox" id="clear-only"> Only clear differences (10+ points)</label>
-  </div>
-  <div class="legend" aria-hidden="true">
-    <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--blue)"/></svg> <span id="legend-seg">Segment</span></span>
-    <span><svg width="4" height="14"><rect width="2" height="14" x="1" fill="var(--total)"/></svg> All adults</span>
-  </div>
-
-  <table>
-    <thead><tr><th scope="col">Trait</th><th scope="col" class="chart-h"><span class="sr">0–100%</span></th>
-      <th scope="col" class="num" id="th-seg">Segment</th><th scope="col" class="num">All adults</th><th scope="col" class="num">Gap (points)</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-
   <ul class="notes">
-    <li><strong>Gap:</strong> 10+ points from all adults is treated as a clear difference; 5–9 points as a leaning. A rule of thumb, not a significance test.</li>
-    <li><strong>Margins:</strong> figures within a segment carry about ±3 points for the three large segments and ±5 for Takeout regulars and Everything-matters enthusiasts. Rows marked "Form 1/2 only" were asked of half the sample and are about 1.4 times wider.</li>
-    <li><strong>Social media</strong> rows use Pew's social media weight. Instagram was not asked in this wave.</li>
-    <li>Segments were formed only from the food items; demographics, media and lifestyle rows describe them afterward. No figure rests on fewer than 150 respondents.</li>
+    <li>Gap: 10 or more points from all adults is treated as a clear difference, 5 to 9 points as a leaning. A rule of thumb, not a significance test.</li>
+    <li>Margins: figures within a segment carry about ±3 points for the three large segments and ±5 for Takeout regulars and Everything-matters enthusiasts. Rows marked Form 1 or Form 2 only were asked of half the sample and are about 1.4 times wider.</li>
+    <li>Social media rows use Pew's social media weight. Instagram was not asked in this wave.</li>
+    <li>Segments were formed only from the eleven food questions. Demographics, media and lifestyle rows describe them afterward. No figure rests on fewer than 150 respondents.</li>
   </ul>
 
   <footer>
@@ -106,83 +263,245 @@
 <script>
 const DATA = __DATA__;
 const $ = id => document.getElementById(id);
-const fmt = v => Math.round(v) + "%";
+const SEGS = DATA.segments.map(s => s.name);
+const seg = name => DATA.segments.find(s => s.name === name);
+const pct = v => Math.round(v) + "%";
+const signed = (g, d = 1) => { const r = +g.toFixed(d); return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(d); };
 const gapTag = g => Math.abs(g) >= 10 ? "clear" : Math.abs(g) >= 5 ? "leaning" : "";
-let current = DATA.segments[0].name;
+const MAX = 60;  // gap axis: ±60 points covers every gap in the data
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const GROUPS = [["Food", r => r.section.startsWith("Food") || r.section.startsWith("Extra")],
+                ["Demographics", r => r.section === "Demographics"],
+                ["Media & tech", r => r.section === "Media & tech"],
+                ["Lifestyle", r => r.section === "Lifestyle"]];
+const FOOD = DATA.rows.filter(r => r.section.startsWith("Food"));
+const state = { seg: SEGS[0], group: "Food", trait: FOOD[0].label };
 
-// section filter options, in survey order
-[...new Set(DATA.rows.map(r => r.section))].forEach(s => $("section").add(new Option(s, s)));
+// number tween, so a changed figure counts to its new value
+function tween(el, to, fmt) {
+  const from = +(el.dataset.v ?? to); el.dataset.v = to;
+  if (reduced || from === to) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(), D = 450, ease = t => 1 - Math.pow(1 - t, 4);
+  cancelAnimationFrame(el._raf);
+  const step = now => { const t = Math.min(1, (now - t0) / D); el.textContent = fmt(from + (to - from) * ease(t));
+                        if (t < 1) el._raf = requestAnimationFrame(step); };
+  el._raf = requestAnimationFrame(step);
+}
 
-function renderCards() {
-  $("cards").innerHTML = "";
+function tip(e, html) {
+  const t = $("tip"); t.innerHTML = html; t.style.opacity = 1;
+  const x = Math.min(e.clientX + 16, innerWidth - t.offsetWidth - 8);
+  const y = e.clientY + 16 + t.offsetHeight > innerHeight ? e.clientY - t.offsetHeight - 12 : e.clientY + 16;
+  t.style.left = x + "px"; t.style.top = y + "px";
+}
+const untip = () => $("tip").style.opacity = 0;
+
+/* ---------- size grid + segment list ---------- */
+function buildSizes() {
+  // largest-remainder rounding so the squares total exactly 100
+  const fl = DATA.segments.map(s => Math.floor(s.share));
+  const left = 100 - fl.reduce((a, b) => a + b, 0);
+  DATA.segments.map((s, i) => [s.share - fl[i], i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => fl[i]++);
+  const w = $("waffle");
+  DATA.segments.forEach((s, i) => {
+    for (let k = 0; k < fl[i]; k++) {
+      const q = document.createElement("button");
+      q.className = "sq" + (i % 2 ? " alt" : ""); q.dataset.seg = s.name; q.tabIndex = -1;
+      q.onclick = () => select(s.name);
+      q.onmouseenter = e => { w.classList.add("hovering"); w.querySelectorAll(".sq").forEach(x => x.classList.toggle("hov", x.dataset.seg === s.name)); };
+      q.onmousemove = e => tip(e, `<strong>${s.name}</strong><br>${s.share.toFixed(1)}% of adults (±${s.moe.toFixed(1)})`);
+      q.onmouseleave = () => { w.classList.remove("hovering"); untip(); };
+      w.appendChild(q);
+    }
+  });
   DATA.segments.forEach(s => {
-    const b = document.createElement("button");
-    b.className = "card"; b.type = "button";
-    b.setAttribute("aria-pressed", s.name === current);
-    b.innerHTML = `<span class="name">${s.name}</span><span class="share">${Math.round(s.share)}%</span>
-                   <span class="meta">of adults (±${s.moe.toFixed(1)}) · ${s.n.toLocaleString()} resp.</span>`;
-    b.onclick = () => { current = s.name; render(); };
-    $("cards").appendChild(b);
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.className = "seg"; b.type = "button"; b.dataset.seg = s.name;
+    b.innerHTML = `<span class="nm">${s.name}</span><span class="sh num">${s.share.toFixed(1)}%</span>
+                   <span class="mt num">±${s.moe.toFixed(1)} points · ${s.n.toLocaleString()} respondents</span>`;
+    b.onclick = () => select(s.name);
+    li.appendChild(b); $("seglist").appendChild(li);
   });
 }
 
-function dumbbell(seg, tot) {
-  const W = 300, H = 22, x = v => 6 + v / 100 * (W - 12);
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" aria-hidden="true" preserveAspectRatio="none">
-    <line x1="${x(0)}" x2="${x(100)}" y1="${H/2}" y2="${H/2}" stroke="var(--grid)" stroke-width="2"/>
-    <line x1="${x(Math.min(seg, tot))}" x2="${x(Math.max(seg, tot))}" y1="${H/2}" y2="${H/2}" stroke="var(--blue-soft)" stroke-width="2"/>
-    <rect x="${x(tot) - 1}" y="3" width="2" height="${H - 6}" fill="var(--total)"/>
-    <circle cx="${x(seg)}" cy="${H/2}" r="5" fill="var(--blue)" stroke="var(--surface)" stroke-width="2"/>
-  </svg>`;
+/* ---------- segment header ---------- */
+function renderHead() {
+  const s = seg(state.seg);
+  $("seg-name").textContent = s.name;
+  tween($("st-share"), s.share, v => v.toFixed(1) + "%");
+  $("st-share-l").textContent = `of U.S. adults, ±${s.moe.toFixed(1)} points`;
+  tween($("st-n"), s.n, v => Math.round(v).toLocaleString());
+  $("st-within").textContent = `±${s.within}`;
+  tween($("st-stab"), s.jaccard[0], v => v.toFixed(2));
+  $("st-stab-l").textContent = `stability (worst run ${s.jaccard[1].toFixed(2)})`;
+  $("caveat").hidden = !s.caveat; $("caveat").textContent = s.caveat;
+  $("persona-link").href = s.persona;
 }
 
-function render() {
-  const seg = DATA.segments.find(s => s.name === current);
-  renderCards();
-  $("seg-name").textContent = seg.name;
-  $("seg-meta").textContent = `${seg.share.toFixed(1)}% of U.S. adults (±${seg.moe.toFixed(1)} points, 95% margin) · ` +
-    `${seg.n.toLocaleString()} respondents · within-segment figures about ±${seg.within} points · ` +
-    `stability: mean Jaccard ${seg.jaccard[0].toFixed(2)}, worst run ${seg.jaccard[1].toFixed(2)}`;
-  $("caveat").hidden = !seg.caveat; $("caveat").textContent = seg.caveat;
-  $("persona-link").href = seg.persona;
-  $("th-seg").textContent = seg.name; $("legend-seg").textContent = seg.name;
+/* ---------- main gap chart ---------- */
+const mobile = matchMedia("(max-width: 600px)");  // phones: label above its bar, taller rows
+let built = null;
+function buildTicks() {
+  $("gap-ticks").innerHTML = [-60, -40, -20, 0, 20, 40, 60].map(t =>
+    `<span class="tick" style="left:${50 + 50 * t / MAX}%">${t > 0 ? "+" + t : t === 0 ? "0" : "−" + -t}</span>`).join("");
+}
+function buildTabs() {
+  GROUPS.forEach(([g]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = g;
+    b.onclick = () => { state.group = g; renderGap(); };
+    $("tabs").appendChild(b);
+  });
+}
+function renderGap() {
+  [...$("tabs").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === state.group));
+  const keep = GROUPS.find(([g]) => g === state.group)[1];
+  const rows = DATA.rows.filter(keep).map(r => ({ ...r, seg: r.values[state.seg], gap: r.values[state.seg] - r.total }))
+    .sort((a, b) => b.gap - a.gap);
+  const body = $("gap-body");
+  if (built !== state.group) {  // new group: rebuild rows, fade them in
+    body.innerHTML = ""; built = state.group;
+    rows.forEach((r, i) => {
+      const el = document.createElement("div");
+      el.className = "grow enter"; el.setAttribute("role", "listitem"); el.dataset.label = r.label;
+      el.style.animationDelay = Math.min(i, 6) * 40 + "ms";
+      el.innerHTML = `<span class="lab"></span>
+        <div class="plot"><div class="band"></div><div class="bar neg"></div><div class="bar pos"></div><div class="zero"></div></div>
+        <span class="val num"><b></b> <span class="vs muted"></span></span>`;
+      el.querySelector(".lab").textContent = r.label;
+      el.onclick = () => { state.trait = r.label; renderCmp(); renderHeat(); $("cmp-trait").focus({ preventScroll: true }); };
+      body.appendChild(el);
+    });
+  }
+  const ROW = mobile.matches ? 48 : 32;
+  body.style.height = rows.length * ROW + "px";
+  rows.forEach((r, i) => {
+    const el = body.querySelector(`[data-label="${CSS.escape(r.label)}"]`);
+    el.style.transform = `translateY(${i * ROW}px)`;
+    const soft = Math.abs(r.gap) < 10;
+    const pos = el.querySelector(".pos"), neg = el.querySelector(".neg");
+    pos.style.transform = `scaleX(${Math.max(r.gap, 0) / MAX})`; neg.style.transform = `scaleX(${Math.max(-r.gap, 0) / MAX})`;
+    pos.classList.toggle("soft", soft); neg.classList.toggle("soft", soft);
+    tween(el.querySelector(".val b"), r.gap, v => signed(v));
+    el.querySelector(".vs").textContent = `${pct(r.seg)} vs ${pct(r.total)}`;
+    el.setAttribute("aria-label", `${r.label}: ${pct(r.seg)} vs ${pct(r.total)} all adults, gap ${signed(r.gap)} points`);
+    el.onmousemove = e => tip(e, `<strong>${r.label}</strong><br>${state.seg}: ${pct(r.seg)}<br>All adults: ${pct(r.total)}<br>` +
+      `Gap: ${signed(r.gap)} points${gapTag(r.gap) ? " (" + gapTag(r.gap) + ")" : ""}`);
+    el.onmouseleave = untip;
+  });
+}
 
-  let rows = DATA.rows.map(r => ({...r, seg: r.values[seg.name], gap: r.values[seg.name] - r.total}))
+/* ---------- one trait across segments ---------- */
+function buildCmp() {
+  const sel = $("cmp-trait");
+  [...new Set(DATA.rows.map(r => r.section))].forEach(sec => {
+    const og = document.createElement("optgroup"); og.label = sec;
+    DATA.rows.filter(r => r.section === sec).forEach(r => og.appendChild(new Option(r.label, r.label)));
+    sel.appendChild(og);
+  });
+  sel.onchange = () => { state.trait = sel.value; renderCmp(); renderHeat(); };
+  const box = $("cmp");
+  box.innerHTML = `<div class="cline-wrap" id="cline"><span class="cline-lab mono" id="cline-lab"></span><span class="cline"></span></div>` +
+    SEGS.map(s => `<div class="crow" data-seg="${s}"><span class="nm">${s}</span>
+      <div class="ctrack"><div class="cbar"></div></div><span class="num" style="text-align:right"></span></div>`).join("");
+  box.querySelectorAll(".crow").forEach(r => {
+    r.style.cursor = "pointer"; r.onclick = () => select(r.dataset.seg);
+  });
+}
+function renderCmp() {
+  const r = DATA.rows.find(x => x.label === state.trait);
+  $("cmp-trait").value = r.label;
+  $("cmp").querySelectorAll(".crow").forEach(row => {
+    const v = r.values[row.dataset.seg];
+    row.classList.toggle("sel", row.dataset.seg === state.seg);
+    row.querySelector(".cbar").style.transform = `scaleX(${v / 100})`;
+    tween(row.querySelector(".num"), v, pct);
+    row.onmousemove = e => tip(e, `<strong>${row.dataset.seg}</strong><br>${r.label}: ${pct(v)}<br>All adults: ${pct(r.total)}`);
+    row.onmouseleave = untip;
+  });
+  // all-adults line: the track spans from 162px to (width - 60px)
+  const track = $("cmp").querySelector(".ctrack");
+  $("cline").style.left = track.offsetLeft + "px"; $("cline").style.right = ($("cmp").clientWidth - track.offsetLeft - track.offsetWidth) + "px";
+  $("cline").firstElementChild.textContent = `All adults ${pct(r.total)}`;
+  $("cline").style.transform = `translateX(${track.offsetWidth * r.total / 100}px)`;
+  $("cmp-note").textContent = r.label.includes("Form") ? "Asked of half the sample, so margins are about 1.4 times wider."
+    : r.section === "Media & tech" && r.label.startsWith("Uses") ? "Uses Pew's social media weight." : "";
+}
+
+/* ---------- heatmap ---------- */
+// CSS blends the color, so cells follow the light or dark theme
+const heatColor = d => `color-mix(in srgb, var(${d >= 0 ? "--blue" : "--red"}) ${Math.round(Math.min(Math.abs(d) / MAX, 1) * 100)}%, var(--raised))`;
+function buildHeat() {
+  const short = s => s.replace(" home cooks", "<br>home cooks").replace(" diners-out", "<br>diners-out")
+    .replace("Takeout regulars", "Takeout<br>regulars").replace("Everything-matters enthusiasts", "Everything-<br>matters");
+  $("heat").innerHTML = `<thead><tr><th><span class="sr">Question</span></th>${SEGS.map(s =>
+      `<th data-seg="${s}"><button type="button" style="text-align:center">${short(s)}</button></th>`).join("")}</tr></thead>
+    <tbody>${FOOD.map(r => `<tr data-label="${r.label}"><th scope="row"><button type="button">${r.label}
+      <span class="muted num">· all ${pct(r.total)}</span></button></th>${SEGS.map(s => {
+        const d = r.values[s] - r.total;
+        return `<td data-seg="${s}" style="background:${heatColor(d)};color:${Math.abs(d) > 35 ? "#fff" : "var(--ink)"}">${pct(r.values[s])}</td>`;
+      }).join("")}</tr>`).join("")}</tbody>`;
+  $("heat").querySelectorAll("thead th[data-seg] button").forEach(b => b.onclick = () => select(b.parentNode.dataset.seg));
+  $("heat").querySelectorAll("tbody tr").forEach(tr => {
+    const r = FOOD.find(x => x.label === tr.dataset.label);
+    tr.querySelector("th button").onclick = () => { state.trait = r.label; renderCmp(); renderHeat(); };
+    tr.querySelectorAll("td").forEach(td => {
+      const v = r.values[td.dataset.seg];
+      td.onclick = () => { state.trait = r.label; select(td.dataset.seg); };
+      td.onmousemove = e => tip(e, `<strong>${td.dataset.seg}</strong><br>${r.label}: ${pct(v)}<br>All adults: ${pct(r.total)} · gap ${signed(v - r.total)}`);
+      td.onmouseleave = untip;
+    });
+  });
+}
+function renderHeat() {
+  $("heat").querySelectorAll("thead th[data-seg]").forEach(th => th.classList.toggle("sel", th.dataset.seg === state.seg));
+  $("heat").querySelectorAll("td").forEach(td => td.classList.toggle("colsel", td.dataset.seg === state.seg));
+  $("heat").querySelectorAll("tbody tr").forEach(tr => tr.querySelector("th").classList.toggle("sel", tr.dataset.label === state.trait));
+}
+
+/* ---------- full table ---------- */
+function dumbbell(segV, tot) {
+  const W = 300, H = 20, x = v => 6 + v / 100 * (W - 12);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" aria-hidden="true" preserveAspectRatio="none">
+    <line x1="${x(0)}" x2="${x(100)}" y1="${H/2}" y2="${H/2}" stroke="var(--raised)" stroke-width="2"/>
+    <line x1="${x(Math.min(segV, tot))}" x2="${x(Math.max(segV, tot))}" y1="${H/2}" y2="${H/2}" stroke="var(--n2)" stroke-width="2"/>
+    <rect x="${x(tot) - 1}" y="2" width="2" height="${H - 4}" fill="var(--ink)"/>
+    <circle cx="${x(segV)}" cy="${H/2}" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/></svg>`;
+}
+function renderTable() {
+  $("full-seg").textContent = state.seg; $("th-seg").textContent = state.seg;
+  let rows = DATA.rows.map(r => ({ ...r, seg: r.values[state.seg], gap: r.values[state.seg] - r.total }))
     .filter(r => !$("section").value || r.section === $("section").value)
     .filter(r => !$("clear-only").checked || Math.abs(r.gap) >= 10);
   const byGap = $("sort").value === "gap";
   if (byGap) rows.sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap));
-
   const tb = $("rows"); tb.innerHTML = "";
-  let lastSection = null;
-  if (!rows.length) tb.innerHTML = `<tr><td colspan="5" class="muted">No trait matches this filter.</td></tr>`;
+  if (!rows.length) tb.innerHTML = `<tr><td colspan="5" class="muted">No trait matches this filter</td></tr>`;
+  let last = null;
   rows.forEach(r => {
-    if (!byGap && r.section !== lastSection) {
-      tb.insertAdjacentHTML("beforeend", `<tr class="section"><td colspan="5">${r.section}</td></tr>`);
-      lastSection = r.section;
-    }
-    const g = Math.round(r.gap * 10) / 10, tag = gapTag(r.gap);  // one decimal so the number agrees with the 10-point tag
-    const tr = document.createElement("tr");
+    if (!byGap && r.section !== last) { tb.insertAdjacentHTML("beforeend", `<tr class="section"><td colspan="5">${r.section}</td></tr>`); last = r.section; }
+    const tag = gapTag(r.gap), tr = document.createElement("tr");
     tr.className = "trait";
     tr.innerHTML = `<td>${r.label}${byGap ? `<div class="muted" style="font-size:12px">${r.section}</div>` : ""}</td>
-      <td class="chart">${dumbbell(r.seg, r.total)}</td>
-      <td class="num">${fmt(r.seg)}</td><td class="num">${fmt(r.total)}</td>
-      <td class="num">${g > 0 ? "+" : g < 0 ? "−" : ""}${Math.abs(g).toFixed(1)}<span class="tag ${tag}">${tag}</span></td>`;
-    tr.onmousemove = e => showTip(e, `<strong>${r.label}</strong><br>${seg.name}: ${fmt(r.seg)}<br>All adults: ${fmt(r.total)}<br>` +
-      `Gap: ${g > 0 ? "+" : g < 0 ? "−" : ""}${Math.abs(g).toFixed(1)} points${tag ? " (" + tag + ")" : ""}`);
-    tr.onmouseleave = () => $("tip").style.display = "none";
+      <td class="chart">${dumbbell(r.seg, r.total)}</td><td class="num">${pct(r.seg)}</td><td class="num">${pct(r.total)}</td>
+      <td class="num">${signed(r.gap)}<span class="tag ${tag}">${tag}</span></td>`;
+    tr.onmousemove = e => tip(e, `<strong>${r.label}</strong><br>${state.seg}: ${pct(r.seg)}<br>All adults: ${pct(r.total)}<br>Gap: ${signed(r.gap)} points${tag ? " (" + tag + ")" : ""}`);
+    tr.onmouseleave = untip;
     tb.appendChild(tr);
   });
 }
 
-function showTip(e, html) {
-  const t = $("tip"); t.innerHTML = html; t.style.display = "block";
-  const x = Math.min(e.clientX + 14, innerWidth - t.offsetWidth - 8), y = e.clientY + 14;
-  t.style.left = x + "px"; t.style.top = (y + t.offsetHeight > innerHeight ? e.clientY - t.offsetHeight - 10 : y) + "px";
+/* ---------- wiring ---------- */
+function select(name) {
+  state.seg = name;
+  document.querySelectorAll(".sq").forEach(q => q.classList.toggle("on", q.dataset.seg === name));
+  document.querySelectorAll(".seg").forEach(b => b.setAttribute("aria-pressed", b.dataset.seg === name));
+  renderHead(); renderGap(); renderCmp(); renderHeat(); renderTable();
 }
-
-["section", "sort", "clear-only"].forEach(id => $(id).onchange = render);
-render();
+[...new Set(DATA.rows.map(r => r.section))].forEach(s => $("section").add(new Option(s, s)));
+["section", "sort", "clear-only"].forEach(id => $(id).onchange = renderTable);
+addEventListener("resize", () => { renderCmp(); renderGap(); });
+buildSizes(); buildTicks(); buildTabs(); buildCmp(); buildHeat();
+select(state.seg);
 </script>
 </body>
 </html>
