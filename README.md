@@ -58,3 +58,6 @@ The raw data is not in this repo. Pew's terms don't allow sharing it, so only ag
 Data: Pew Research Center, American Trends Panel Wave 164 (Feb. 24 to Mar. 2, 2025). Analysis by John March. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.
 
 This project is independent and is not affiliated with or endorsed by Pew Research Center. Persona names are labels for statistical segments, not real people.
+
+## License
+The code in this repo is under the [MIT License](LICENSE). The Pew data is not included and is not covered by this license. It stays under Pew Research Center's Terms and Conditions, so anyone reproducing the work downloads it from Pew themselves (see `docs/data-terms.md`).
