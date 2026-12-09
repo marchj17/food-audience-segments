@@ -11,11 +11,10 @@ A portfolio project showing market research skill: take a nationally representat
 3. Persona one-pagers for each segment, written for a marketer.
 4. An interactive segment explorer (stretch goal) and a case study.
 
-## Who I'm working with
-- John: brand strategist with an M.S. in Creative Brand Management and a B.A. in Mathematical Economics. He has finished several Python projects and is still a beginner programmer.
+## Working style
 - Before each step, explain in 2–3 plain sentences what we're doing and why. Give exact terminal commands one at a time. Keep steps small and commit after each working step.
-- He wants direct, honest feedback. If segments are weak or the wave can't support the goal, say so.
-- Builds on his **personal computer and accounts**. No employer data.
+- Give direct, honest feedback. If segments are weak or the wave can't support the goal, say so.
+- Built on a **personal computer and personal accounts**. No employer data.
 
 ## Coding principles
 Adapted from the Karpathy guidelines (https://github.com/multica-ai/andrej-karpathy-skills; MIT license):

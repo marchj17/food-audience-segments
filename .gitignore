@@ -13,3 +13,6 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Private notes for Claude Code (personal; not published)
+CLAUDE.local.md
