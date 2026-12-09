@@ -16,7 +16,7 @@ The data is Pew Research Center's American Trends Panel Wave 164, a survey field
 
 ## Start here
 - [Case study](docs/case-study.md): the whole project in one read, including how the five segments were chosen and where the data falls short.
-- [Segment explorer](explorer/index.html): an interactive page with charts, a heatmap and a 47-trait table. Download the repo and open `explorer/index.html` in a browser. It shows aggregated results only.
+- [Segment explorer](https://marchj17.github.io/food-audience-segments/explorer/): an interactive page with charts, a heatmap and a 47-trait table. It opens in any browser and shows aggregated results only. The source is `explorer/index.html`.
 - [Segment overview](docs/segments.md): sizes, defining traits and caveats.
 - [Personas](docs/personas/): one page per segment.
 - [Full profiles](docs/segment-profiles.md): demographics, social media and lifestyle.
