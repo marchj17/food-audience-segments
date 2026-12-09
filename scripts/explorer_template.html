@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food segments explorer · Pew ATP Wave 164</title>
+<style>
+  :root {
+    --surface: #ffffff; --panel: #f7f7f7; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+    --blue: #257de0; --blue-soft: #a9cbf3; --total: #191919; --focus: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --surface: #161616; --panel: #212121; --ink: #f0f0f0; --ink2: #a8a8a8; --grid: #2e2e2e; --axis: #4a4a4a;
+            --blue: #5b9cf0; --blue-soft: #2f5487; --total: #f0f0f0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--ink);
+         font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 0; }
+  .sub, .muted { color: var(--ink2); }
+  .sub { margin: 0 0 24px; }
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 24px; }
+  .card { text-align: left; background: var(--panel); color: var(--ink); border: 2px solid transparent;
+          border-radius: 8px; padding: 10px 12px; cursor: pointer; font: inherit; }
+  .card:hover { border-color: var(--axis); }
+  .card[aria-pressed="true"] { border-color: var(--blue); }
+  .card:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .card .name { font-weight: 600; display: block; }
+  .card .share { font-size: 22px; font-weight: 600; display: block; margin-top: 2px; }
+  .card .meta { font-size: 13px; color: var(--ink2); }
+  .seg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .caveat { border-left: 3px solid var(--axis); padding: 6px 12px; margin: 12px 0 0; color: var(--ink); background: var(--panel); }
+  .controls { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin: 20px 0 8px; }
+  .controls label { color: var(--ink2); font-size: 14px; }
+  select { font: inherit; padding: 4px 6px; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 6px; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink2); margin: 4px 0 8px; align-items: center; }
+  .legend svg { vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 13px; font-weight: 600; color: var(--ink2); padding: 6px 8px; border-bottom: 1px solid var(--axis); }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td { padding: 5px 8px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+  tr.section td { font-weight: 600; padding-top: 16px; border-bottom: 1px solid var(--axis); }
+  tr.trait:hover td { background: var(--panel); }
+  td.chart { width: 34%; min-width: 180px; }
+  .tag { font-size: 12px; color: var(--ink2); margin-left: 4px; }
+  .tag.clear { color: var(--ink); font-weight: 600; }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 13px;
+         padding: 6px 9px; border-radius: 6px; display: none; max-width: 280px; z-index: 10; }
+  .notes { font-size: 13px; color: var(--ink2); margin-top: 28px; }
+  .notes li { margin: 3px 0; }
+  footer { font-size: 13px; color: var(--ink2); margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--grid); }
+  a { color: var(--blue); }
+  @media (max-width: 820px) { .cards { grid-template-columns: repeat(2, 1fr); } td.chart { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Five food segments of U.S. adults</h1>
+  <p class="sub">Pick a segment to see how it compares with all adults on every measured trait. Weighted percentages; aggregated results only.</p>
+
+  <div class="cards" id="cards" role="group" aria-label="Choose a segment"></div>
+
+  <section aria-live="polite">
+    <div class="seg-head">
+      <h2 id="seg-name"></h2>
+      <a id="persona-link" href="#">Read the persona</a>
+    </div>
+    <p class="muted" id="seg-meta" style="margin:4px 0 0"></p>
+    <p class="caveat" id="caveat" hidden></p>
+  </section>
+
+  <div class="controls">
+    <label>Show <select id="section"><option value="">All traits</option></select></label>
+    <label>Sort <select id="sort"><option value="order">Survey order</option><option value="gap">Biggest gap first</option></select></label>
+    <label><input type="checkbox" id="clear-only"> Only clear differences (10+ points)</label>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--blue)"/></svg> <span id="legend-seg">Segment</span></span>
+    <span><svg width="4" height="14"><rect width="2" height="14" x="1" fill="var(--total)"/></svg> All adults</span>
+  </div>
+
+  <table>
+    <thead><tr><th scope="col">Trait</th><th scope="col" class="chart-h"><span class="sr">0–100%</span></th>
+      <th scope="col" class="num" id="th-seg">Segment</th><th scope="col" class="num">All adults</th><th scope="col" class="num">Gap (points)</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <ul class="notes">
+    <li><strong>Gap:</strong> 10+ points from all adults is treated as a clear difference; 5–9 points as a leaning. A rule of thumb, not a significance test.</li>
+    <li><strong>Margins:</strong> figures within a segment carry about ±3 points for the three large segments and ±5 for Takeout regulars and Everything-matters enthusiasts. Rows marked "Form 1/2 only" were asked of half the sample and are about 1.4 times wider.</li>
+    <li><strong>Social media</strong> rows use Pew's social media weight. Instagram was not asked in this wave.</li>
+    <li>Segments were formed only from the food items; demographics, media and lifestyle rows describe them afterward. No figure rests on fewer than 150 respondents.</li>
+  </ul>
+
+  <footer>
+    Data: Pew Research Center, American Trends Panel Wave 164 (Feb. 24–Mar. 2, 2025). Analysis by John March.
+    Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.
+    This project is independent and not affiliated with or endorsed by Pew Research Center.
+    Segment names are labels for statistical groups, not real people.
+  </footer>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const DATA = __DATA__;
+const $ = id => document.getElementById(id);
+const fmt = v => Math.round(v) + "%";
+const gapTag = g => Math.abs(g) >= 10 ? "clear" : Math.abs(g) >= 5 ? "leaning" : "";
+let current = DATA.segments[0].name;
+
+// section filter options, in survey order
+[...new Set(DATA.rows.map(r => r.section))].forEach(s => $("section").add(new Option(s, s)));
+
+function renderCards() {
+  $("cards").innerHTML = "";
+  DATA.segments.forEach(s => {
+    const b = document.createElement("button");
+    b.className = "card"; b.type = "button";
+    b.setAttribute("aria-pressed", s.name === current);
+    b.innerHTML = `<span class="name">${s.name}</span><span class="share">${Math.round(s.share)}%</span>
+                   <span class="meta">of adults (±${s.moe.toFixed(1)}) · ${s.n.toLocaleString()} resp.</span>`;
+    b.onclick = () => { current = s.name; render(); };
+    $("cards").appendChild(b);
+  });
+}
+
+function dumbbell(seg, tot) {
+  const W = 300, H = 22, x = v => 6 + v / 100 * (W - 12);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" aria-hidden="true" preserveAspectRatio="none">
+    <line x1="${x(0)}" x2="${x(100)}" y1="${H/2}" y2="${H/2}" stroke="var(--grid)" stroke-width="2"/>
+    <line x1="${x(Math.min(seg, tot))}" x2="${x(Math.max(seg, tot))}" y1="${H/2}" y2="${H/2}" stroke="var(--blue-soft)" stroke-width="2"/>
+    <rect x="${x(tot) - 1}" y="3" width="2" height="${H - 6}" fill="var(--total)"/>
+    <circle cx="${x(seg)}" cy="${H/2}" r="5" fill="var(--blue)" stroke="var(--surface)" stroke-width="2"/>
+  </svg>`;
+}
+
+function render() {
+  const seg = DATA.segments.find(s => s.name === current);
+  renderCards();
+  $("seg-name").textContent = seg.name;
+  $("seg-meta").textContent = `${seg.share.toFixed(1)}% of U.S. adults (±${seg.moe.toFixed(1)} points, 95% margin) · ` +
+    `${seg.n.toLocaleString()} respondents · within-segment figures about ±${seg.within} points · ` +
+    `stability: mean Jaccard ${seg.jaccard[0].toFixed(2)}, worst run ${seg.jaccard[1].toFixed(2)}`;
+  $("caveat").hidden = !seg.caveat; $("caveat").textContent = seg.caveat;
+  $("persona-link").href = seg.persona;
+  $("th-seg").textContent = seg.name; $("legend-seg").textContent = seg.name;
+
+  let rows = DATA.rows.map(r => ({...r, seg: r.values[seg.name], gap: r.values[seg.name] - r.total}))
+    .filter(r => !$("section").value || r.section === $("section").value)
+    .filter(r => !$("clear-only").checked || Math.abs(r.gap) >= 10);
+  const byGap = $("sort").value === "gap";
+  if (byGap) rows.sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap));
+
+  const tb = $("rows"); tb.innerHTML = "";
+  let lastSection = null;
+  if (!rows.length) tb.innerHTML = `<tr><td colspan="5" class="muted">No trait matches this filter.</td></tr>`;
+  rows.forEach(r => {
+    if (!byGap && r.section !== lastSection) {
+      tb.insertAdjacentHTML("beforeend", `<tr class="section"><td colspan="5">${r.section}</td></tr>`);
+      lastSection = r.section;
+    }
+    const g = Math.round(r.gap * 10) / 10, tag = gapTag(r.gap);  // one decimal so the number agrees with the 10-point tag
+    const tr = document.createElement("tr");
+    tr.className = "trait";
+    tr.innerHTML = `<td>${r.label}${byGap ? `<div class="muted" style="font-size:12px">${r.section}</div>` : ""}</td>
+      <td class="chart">${dumbbell(r.seg, r.total)}</td>
+      <td class="num">${fmt(r.seg)}</td><td class="num">${fmt(r.total)}</td>
+      <td class="num">${g > 0 ? "+" : g < 0 ? "−" : ""}${Math.abs(g).toFixed(1)}<span class="tag ${tag}">${tag}</span></td>`;
+    tr.onmousemove = e => showTip(e, `<strong>${r.label}</strong><br>${seg.name}: ${fmt(r.seg)}<br>All adults: ${fmt(r.total)}<br>` +
+      `Gap: ${g > 0 ? "+" : g < 0 ? "−" : ""}${Math.abs(g).toFixed(1)} points${tag ? " (" + tag + ")" : ""}`);
+    tr.onmouseleave = () => $("tip").style.display = "none";
+    tb.appendChild(tr);
+  });
+}
+
+function showTip(e, html) {
+  const t = $("tip"); t.innerHTML = html; t.style.display = "block";
+  const x = Math.min(e.clientX + 14, innerWidth - t.offsetWidth - 8), y = e.clientY + 14;
+  t.style.left = x + "px"; t.style.top = (y + t.offsetHeight > innerHeight ? e.clientY - t.offsetHeight - 10 : y) + "px";
+}
+
+["section", "sort", "clear-only"].forEach(id => $(id).onchange = render);
+render();
+</script>
+</body>
+</html>

@@ -14,6 +14,7 @@ An audience segmentation built from Pew Research Center's American Trends Panel 
 
 ## Start here
 - **[Case study](docs/case-study.md):** the problem, method, how the number of segments was chosen, validation and limitations.
+- **[Segment explorer](explorer/index.html):** download the repo and open `explorer/index.html` in a browser. Pick a segment to compare it with all adults on all 47 traits. It shows aggregated results only.
 - **[Segment overview](docs/segments.md):** sizes, defining traits and caveats.
 - **Personas:** one page per segment in [`docs/personas/`](docs/personas/).
 - **Full profiles:** [`docs/segment-profiles.md`](docs/segment-profiles.md) covers demographics, social media and lifestyle.
@@ -47,6 +48,7 @@ The raw data is not in this repository. Pew's terms don't allow republishing it,
 | 7 | `scripts/charts.py` | Draws the three charts |
 | 8 | `scripts/check_personas.py` | Checks every persona figure against the data |
 | 9 | `scripts/independent_check.py` | Independent recompute of sizes and traits |
+| 10 | `scripts/explorer.py` | Rebuilds `explorer/index.html` from the aggregated tables |
 
 Run each one from the project folder as `.venv/bin/python scripts/<name>.py`. Every script stops with an error if one of its checks fails.
 

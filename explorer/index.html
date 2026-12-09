@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food segments explorer · Pew ATP Wave 164</title>
+<style>
+  :root {
+    --surface: #ffffff; --panel: #f7f7f7; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+    --blue: #257de0; --blue-soft: #a9cbf3; --total: #191919; --focus: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --surface: #161616; --panel: #212121; --ink: #f0f0f0; --ink2: #a8a8a8; --grid: #2e2e2e; --axis: #4a4a4a;
+            --blue: #5b9cf0; --blue-soft: #2f5487; --total: #f0f0f0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--ink);
+         font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 0; }
+  .sub, .muted { color: var(--ink2); }
+  .sub { margin: 0 0 24px; }
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 24px; }
+  .card { text-align: left; background: var(--panel); color: var(--ink); border: 2px solid transparent;
+          border-radius: 8px; padding: 10px 12px; cursor: pointer; font: inherit; }
+  .card:hover { border-color: var(--axis); }
+  .card[aria-pressed="true"] { border-color: var(--blue); }
+  .card:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .card .name { font-weight: 600; display: block; }
+  .card .share { font-size: 22px; font-weight: 600; display: block; margin-top: 2px; }
+  .card .meta { font-size: 13px; color: var(--ink2); }
+  .seg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .caveat { border-left: 3px solid var(--axis); padding: 6px 12px; margin: 12px 0 0; color: var(--ink); background: var(--panel); }
+  .controls { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin: 20px 0 8px; }
+  .controls label { color: var(--ink2); font-size: 14px; }
+  select { font: inherit; padding: 4px 6px; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 6px; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink2); margin: 4px 0 8px; align-items: center; }
+  .legend svg { vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 13px; font-weight: 600; color: var(--ink2); padding: 6px 8px; border-bottom: 1px solid var(--axis); }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td { padding: 5px 8px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+  tr.section td { font-weight: 600; padding-top: 16px; border-bottom: 1px solid var(--axis); }
+  tr.trait:hover td { background: var(--panel); }
+  td.chart { width: 34%; min-width: 180px; }
+  .tag { font-size: 12px; color: var(--ink2); margin-left: 4px; }
+  .tag.clear { color: var(--ink); font-weight: 600; }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 13px;
+         padding: 6px 9px; border-radius: 6px; display: none; max-width: 280px; z-index: 10; }
+  .notes { font-size: 13px; color: var(--ink2); margin-top: 28px; }
+  .notes li { margin: 3px 0; }
+  footer { font-size: 13px; color: var(--ink2); margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--grid); }
+  a { color: var(--blue); }
+  @media (max-width: 820px) { .cards { grid-template-columns: repeat(2, 1fr); } td.chart { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Five food segments of U.S. adults</h1>
+  <p class="sub">Pick a segment to see how it compares with all adults on every measured trait. Weighted percentages; aggregated results only.</p>
+
+  <div class="cards" id="cards" role="group" aria-label="Choose a segment"></div>
+
+  <section aria-live="polite">
+    <div class="seg-head">
+      <h2 id="seg-name"></h2>
+      <a id="persona-link" href="#">Read the persona</a>
+    </div>
+    <p class="muted" id="seg-meta" style="margin:4px 0 0"></p>
+    <p class="caveat" id="caveat" hidden></p>
+  </section>
+
+  <div class="controls">
+    <label>Show <select id="section"><option value="">All traits</option></select></label>
+    <label>Sort <select id="sort"><option value="order">Survey order</option><option value="gap">Biggest gap first</option></select></label>
+    <label><input type="checkbox" id="clear-only"> Only clear differences (10+ points)</label>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--blue)"/></svg> <span id="legend-seg">Segment</span></span>
+    <span><svg width="4" height="14"><rect width="2" height="14" x="1" fill="var(--total)"/></svg> All adults</span>
+  </div>
+
+  <table>
+    <thead><tr><th scope="col">Trait</th><th scope="col" class="chart-h"><span class="sr">0–100%</span></th>
+      <th scope="col" class="num" id="th-seg">Segment</th><th scope="col" class="num">All adults</th><th scope="col" class="num">Gap (points)</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <ul class="notes">
+    <li><strong>Gap:</strong> 10+ points from all adults is treated as a clear difference; 5–9 points as a leaning. A rule of thumb, not a significance test.</li>
+    <li><strong>Margins:</strong> figures within a segment carry about ±3 points for the three large segments and ±5 for Takeout regulars and Everything-matters enthusiasts. Rows marked "Form 1/2 only" were asked of half the sample and are about 1.4 times wider.</li>
+    <li><strong>Social media</strong> rows use Pew's social media weight. Instagram was not asked in this wave.</li>
+    <li>Segments were formed only from the food items; demographics, media and lifestyle rows describe them afterward. No figure rests on fewer than 150 respondents.</li>
+  </ul>
+
+  <footer>
+    Data: Pew Research Center, American Trends Panel Wave 164 (Feb. 24–Mar. 2, 2025). Analysis by John March.
+    Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.
+    This project is independent and not affiliated with or endorsed by Pew Research Center.
+    Segment names are labels for statistical groups, not real people.
+  </footer>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const DATA = {"segments": [{"name": "Squeezed home cooks", "share": 27.8, "moe": 1.4, "n": 1370, "within": 3, "jaccard": [0.8, 0.59], "caveat": "", "persona": "../docs/personas/squeezed-home-cooks.md"}, {"name": "Healthy home cooks", "share": 25.6, "moe": 1.3, "n": 1401, "within": 3, "jaccard": [0.89, 0.84], "caveat": "", "persona": "../docs/personas/healthy-home-cooks.md"}, {"name": "Easygoing diners-out", "share": 23.7, "moe": 1.3, "n": 1288, "within": 3, "jaccard": [0.83, 0.76], "caveat": "Few top-of-scale answers on unrelated questions too (5% vs. 8%), so some low ratings may be a middle-of-the-scale habit.", "persona": "../docs/personas/easygoing-diners-out.md"}, {"name": "Takeout regulars", "share": 13.0, "moe": 1.0, "n": 575, "within": 5, "jaccard": [0.74, 0.39], "caveat": "Least stable segment: in 1 of 10 half-sample refits it largely dissolved (Jaccard 0.39). Treat its edges as soft.", "persona": "../docs/personas/takeout-regulars.md"}, {"name": "Everything-matters enthusiasts", "share": 9.9, "moe": 0.9, "n": 489, "within": 5, "jaccard": [0.82, 0.77], "caveat": "Partly answer style: they answered \"extremely often\" on unrelated health questions 15% of the time, against 8% for all adults. Their high ratings are likely inflated.", "persona": "../docs/personas/everything-matters-enthusiasts.md"}], "rows": [{"section": "Food attitudes & behaviors (segmentation items)", "label": "Diet very/extremely healthy", "total": 20.7559, "values": {"Squeezed home cooks": 1.6161, "Healthy home cooks": 64.0072, "Easygoing diners-out": 2.5404, "Takeout regulars": 4.576, "Everything-matters enthusiasts": 27.2963}}, {"section": "Food attitudes & behaviors (segmentation items)", "label": "Cost very/extremely important", "total": 61.7722, "values": {"Squeezed home cooks": 92.9605, "Healthy home cooks": 48.1328, "Easygoing diners-out": 28.2281, "Takeout regulars": 55.0212, "Everything-matters enthusiasts": 98.6287}}, {"section": "Food attitudes & behaviors (segmentation items)", "label": "Convenience very/extremely important", "total": 46.6251, "values": {"Squeezed home cooks": 56.2477, "Healthy home cooks": 32.7128, "Easygoing diners-out": 28.9561, "Takeout regulars": 59.7324, "Everything-matters enthusiasts": 80.8404}}, {"section": "Food attitudes & behaviors (segmentation items)", "label": "Taste extremely important", "total": 32.8821, "values": {"Squeezed home cooks": 26.2166, "Healthy home cooks": 25.082, "Easygoing diners-out": 19.096, "Takeout regulars": 43.6312, "Everything-matters enthusiasts": 90.9114}}, {"section": "Food attitudes & behaviors (segmentation items)", "label": "Health very/extremely important", "total": 52.5289, "values": {"Squeezed home cooks": 46.5054, "Healthy home cooks": 91.3808, "Easygoing diners-out": 24.5898, "Takeout regulars": 16.6382, "Everything-matters enthusiasts": 82.3875}}, {"section": "Food attitudes & behaviors (segmentation items)", "label": "Home-cooked meal every day", "total": 51.5517, "values": {"Squeezed home cooks": 52.6825, "Healthy home cooks": 81.9069, "Easygoing diners-out": 35.0842, "Takeout regulars": 9.2806, "Everything-matters enthusiasts": 64.6137}}, {"section": "Food attitudes & behaviors (segmentation items)", "label": "Restaurant weekly or more", "total": 31.4258, "values": {"Squeezed home cooks": 20.2727, "Healthy home cooks": 24.8914, "Easygoing diners-out": 47.872, "Takeout regulars": 44.4766, "Everything-matters enthusiasts": 23.3348}}, {"section": "Food attitudes & behaviors (segmentation items)", "label": "Delivery/takeout weekly or more", "total": 37.0237, "values": {"Squeezed home cooks": 31.263, "Healthy home cooks": 20.3268, "Easygoing diners-out": 50.4711, "Takeout regulars": 62.3128, "Everything-matters enthusiasts": 31.2418}}, {"section": "Food attitudes & behaviors (segmentation items)", "label": "Very/extremely confident what's healthy", "total": 48.7729, "values": {"Squeezed home cooks": 30.2601, "Healthy home cooks": 83.1637, "Easygoing diners-out": 41.1751, "Takeout regulars": 22.3804, "Everything-matters enthusiasts": 64.5279}}, {"section": "Food attitudes & behaviors (segmentation items)", "label": "Easy to find healthy food nearby", "total": 65.299, "values": {"Squeezed home cooks": 49.6138, "Healthy home cooks": 88.3574, "Easygoing diners-out": 74.1931, "Takeout regulars": 39.3476, "Everything-matters enthusiasts": 62.2938}}, {"section": "Food attitudes & behaviors (segmentation items)", "label": "Food prices make eating healthy a lot harder", "total": 31.7955, "values": {"Squeezed home cooks": 62.8098, "Healthy home cooks": 11.3113, "Easygoing diners-out": 5.0685, "Takeout regulars": 35.8402, "Everything-matters enthusiasts": 56.0955}}, {"section": "Extra cuts (not segmentation items)", "label": "Taste very/extremely important", "total": 82.6786, "values": {"Squeezed home cooks": 89.6285, "Healthy home cooks": 83.7765, "Easygoing diners-out": 77.3014, "Takeout regulars": 65.6978, "Everything-matters enthusiasts": 95.3025}}, {"section": "Extra cuts (not segmentation items)", "label": "Diet not too/not at all healthy", "total": 19.8665, "values": {"Squeezed home cooks": 21.5639, "Healthy home cooks": 0.0, "Easygoing diners-out": 8.5407, "Takeout regulars": 78.3899, "Everything-matters enthusiasts": 16.8408}}, {"section": "Demographics", "label": "Ages 18-29", "total": 19.7959, "values": {"Squeezed home cooks": 21.8349, "Healthy home cooks": 12.9526, "Easygoing diners-out": 17.7284, "Takeout regulars": 33.9734, "Everything-matters enthusiasts": 18.1278}}, {"section": "Demographics", "label": "Ages 30-49", "total": 33.4997, "values": {"Squeezed home cooks": 38.1409, "Healthy home cooks": 27.0111, "Easygoing diners-out": 30.1454, "Takeout regulars": 36.4971, "Everything-matters enthusiasts": 41.3404}}, {"section": "Demographics", "label": "Ages 50-64", "total": 23.957, "values": {"Squeezed home cooks": 22.8302, "Healthy home cooks": 26.198, "Easygoing diners-out": 27.1671, "Takeout regulars": 16.6804, "Everything-matters enthusiasts": 23.1924}}, {"section": "Demographics", "label": "Ages 65+", "total": 22.3158, "values": {"Squeezed home cooks": 16.7093, "Healthy home cooks": 33.3289, "Easygoing diners-out": 24.4028, "Takeout regulars": 12.5843, "Everything-matters enthusiasts": 17.3395}}, {"section": "Demographics", "label": "Women", "total": 50.7943, "values": {"Squeezed home cooks": 55.9596, "Healthy home cooks": 53.5411, "Easygoing diners-out": 41.5848, "Takeout regulars": 42.1382, "Everything-matters enthusiasts": 62.532}}, {"section": "Demographics", "label": "College graduate+", "total": 34.1439, "values": {"Squeezed home cooks": 24.888, "Healthy home cooks": 48.5912, "Easygoing diners-out": 41.3212, "Takeout regulars": 20.4521, "Everything-matters enthusiasts": 23.5603}}, {"section": "Demographics", "label": "H.S. graduate or less", "total": 36.3425, "values": {"Squeezed home cooks": 41.8282, "Healthy home cooks": 24.8316, "Easygoing diners-out": 29.9457, "Takeout regulars": 49.7266, "Everything-matters enthusiasts": 48.4663}}, {"section": "Demographics", "label": "Lower income", "total": 31.0755, "values": {"Squeezed home cooks": 42.6974, "Healthy home cooks": 20.8185, "Easygoing diners-out": 17.4472, "Takeout regulars": 37.9095, "Everything-matters enthusiasts": 48.576}}, {"section": "Demographics", "label": "Upper income", "total": 16.7445, "values": {"Squeezed home cooks": 7.5251, "Healthy home cooks": 24.6624, "Easygoing diners-out": 26.3823, "Takeout regulars": 10.0076, "Everything-matters enthusiasts": 7.9625}}, {"section": "Demographics", "label": "White, non-Hispanic", "total": 60.0479, "values": {"Squeezed home cooks": 57.4333, "Healthy home cooks": 68.2502, "Easygoing diners-out": 66.6273, "Takeout regulars": 51.3952, "Everything-matters enthusiasts": 41.768}}, {"section": "Demographics", "label": "Black, non-Hispanic", "total": 11.1882, "values": {"Squeezed home cooks": 12.3197, "Healthy home cooks": 5.4682, "Easygoing diners-out": 8.9962, "Takeout regulars": 14.6945, "Everything-matters enthusiasts": 23.4673}}, {"section": "Demographics", "label": "Hispanic", "total": 17.1596, "values": {"Squeezed home cooks": 19.8936, "Healthy home cooks": 13.5894, "Easygoing diners-out": 12.3325, "Takeout regulars": 23.3274, "Everything-matters enthusiasts": 22.1686}}, {"section": "Demographics", "label": "Asian, non-Hispanic", "total": 6.2483, "values": {"Squeezed home cooks": 4.2271, "Healthy home cooks": 7.0258, "Easygoing diners-out": 8.2453, "Takeout regulars": 5.8268, "Everything-matters enthusiasts": 5.6987}}, {"section": "Demographics", "label": "Urban", "total": 24.2175, "values": {"Squeezed home cooks": 23.8913, "Healthy home cooks": 24.2311, "Easygoing diners-out": 21.6383, "Takeout regulars": 27.4702, "Everything-matters enthusiasts": 27.0015}}, {"section": "Demographics", "label": "Suburban", "total": 49.0984, "values": {"Squeezed home cooks": 46.2785, "Healthy home cooks": 50.3465, "Easygoing diners-out": 55.5893, "Takeout regulars": 44.2923, "Everything-matters enthusiasts": 44.5811}}, {"section": "Demographics", "label": "Rural", "total": 25.4624, "values": {"Squeezed home cooks": 28.7693, "Healthy home cooks": 23.8564, "Easygoing diners-out": 22.0391, "Takeout regulars": 26.6758, "Everything-matters enthusiasts": 26.9129}}, {"section": "Demographics", "label": "Married or living with a partner", "total": 60.8137, "values": {"Squeezed home cooks": 58.4726, "Healthy home cooks": 68.7565, "Easygoing diners-out": 64.5212, "Takeout regulars": 47.1619, "Everything-matters enthusiasts": 55.8697}}, {"section": "Demographics", "label": "Works full time", "total": 47.0521, "values": {"Squeezed home cooks": 45.0714, "Healthy home cooks": 42.2412, "Easygoing diners-out": 51.4342, "Takeout regulars": 52.6995, "Everything-matters enthusiasts": 47.1981}}, {"section": "Demographics", "label": "Retired", "total": 22.2703, "values": {"Squeezed home cooks": 16.742, "Healthy home cooks": 32.402, "Easygoing diners-out": 24.8792, "Takeout regulars": 14.1711, "Everything-matters enthusiasts": 15.9665}}, {"section": "Media & tech", "label": "Uses Facebook", "total": 70.8806, "values": {"Squeezed home cooks": 74.5832, "Healthy home cooks": 63.2588, "Easygoing diners-out": 70.3115, "Takeout regulars": 73.4604, "Everything-matters enthusiasts": 77.9243}}, {"section": "Media & tech", "label": "Uses YouTube", "total": 84.1917, "values": {"Squeezed home cooks": 87.9419, "Healthy home cooks": 80.4448, "Easygoing diners-out": 82.6507, "Takeout regulars": 85.8071, "Everything-matters enthusiasts": 84.7921}}, {"section": "Media & tech", "label": "Uses X (formerly Twitter)", "total": 21.0437, "values": {"Squeezed home cooks": 21.0593, "Healthy home cooks": 16.5442, "Easygoing diners-out": 21.0872, "Takeout regulars": 27.8571, "Everything-matters enthusiasts": 23.5505}}, {"section": "Media & tech", "label": "Uses TikTok", "total": 36.4837, "values": {"Squeezed home cooks": 45.8438, "Healthy home cooks": 21.5713, "Easygoing diners-out": 29.7966, "Takeout regulars": 49.6293, "Everything-matters enthusiasts": 47.1435}}, {"section": "Media & tech", "label": "Uses Threads (Form 1 only)", "total": 8.4428, "values": {"Squeezed home cooks": 8.2361, "Healthy home cooks": 7.1084, "Easygoing diners-out": 6.5248, "Takeout regulars": 13.3492, "Everything-matters enthusiasts": 10.6838}}, {"section": "Media & tech", "label": "Uses Bluesky (Form 2 only)", "total": 4.0268, "values": {"Squeezed home cooks": 3.6633, "Healthy home cooks": 3.8321, "Easygoing diners-out": 3.6958, "Takeout regulars": 6.4556, "Everything-matters enthusiasts": 3.2963}}, {"section": "Media & tech", "label": "Facebook several times a day", "total": 37.448, "values": {"Squeezed home cooks": 42.7847, "Healthy home cooks": 29.064, "Easygoing diners-out": 35.3574, "Takeout regulars": 40.5982, "Everything-matters enthusiasts": 44.7357}}, {"section": "Media & tech", "label": "YouTube several times a day", "total": 32.9127, "values": {"Squeezed home cooks": 36.4347, "Healthy home cooks": 28.0242, "Easygoing diners-out": 27.4964, "Takeout regulars": 38.4949, "Everything-matters enthusiasts": 41.1788}}, {"section": "Media & tech", "label": "TikTok several times a day", "total": 18.6767, "values": {"Squeezed home cooks": 24.4722, "Healthy home cooks": 9.5714, "Easygoing diners-out": 15.1101, "Takeout regulars": 26.8899, "Everything-matters enthusiasts": 23.4861}}, {"section": "Media & tech", "label": "Online almost constantly", "total": 41.542, "values": {"Squeezed home cooks": 44.8157, "Healthy home cooks": 35.0669, "Easygoing diners-out": 37.7124, "Takeout regulars": 48.5053, "Everything-matters enthusiasts": 49.1287}}, {"section": "Media & tech", "label": "Took this survey on a phone", "total": 69.1278, "values": {"Squeezed home cooks": 74.5352, "Healthy home cooks": 60.2453, "Easygoing diners-out": 66.0862, "Takeout regulars": 77.3954, "Everything-matters enthusiasts": 73.3497}}, {"section": "Media & tech", "label": "Has used ChatGPT (Form 1 only)", "total": 33.8199, "values": {"Squeezed home cooks": 32.7542, "Healthy home cooks": 35.9099, "Easygoing diners-out": 35.6417, "Takeout regulars": 31.2243, "Everything-matters enthusiasts": 30.2774}}, {"section": "Lifestyle", "label": "Drinks alcohol a few times a week or more (ages 21+)", "total": 18.2923, "values": {"Squeezed home cooks": 13.6714, "Healthy home cooks": 22.0754, "Easygoing diners-out": 22.9554, "Takeout regulars": 17.7963, "Everything-matters enthusiasts": 11.057}}, {"section": "Lifestyle", "label": "Hears about Ozempic/Wegovy extremely/very often (Form 1 only)", "total": 53.1808, "values": {"Squeezed home cooks": 55.511, "Healthy home cooks": 55.5809, "Easygoing diners-out": 49.3926, "Takeout regulars": 42.973, "Everything-matters enthusiasts": 64.1987}}, {"section": "Lifestyle", "label": "Hears about sleep habits extremely/very often (Form 2 only)", "total": 31.403, "values": {"Squeezed home cooks": 26.2068, "Healthy home cooks": 36.7567, "Easygoing diners-out": 28.6811, "Takeout regulars": 27.0304, "Everything-matters enthusiasts": 42.7833}}]};
+const $ = id => document.getElementById(id);
+const fmt = v => Math.round(v) + "%";
+const gapTag = g => Math.abs(g) >= 10 ? "clear" : Math.abs(g) >= 5 ? "leaning" : "";
+let current = DATA.segments[0].name;
+
+// section filter options, in survey order
+[...new Set(DATA.rows.map(r => r.section))].forEach(s => $("section").add(new Option(s, s)));
+
+function renderCards() {
+  $("cards").innerHTML = "";
+  DATA.segments.forEach(s => {
+    const b = document.createElement("button");
+    b.className = "card"; b.type = "button";
+    b.setAttribute("aria-pressed", s.name === current);
+    b.innerHTML = `<span class="name">${s.name}</span><span class="share">${Math.round(s.share)}%</span>
+                   <span class="meta">of adults (±${s.moe.toFixed(1)}) · ${s.n.toLocaleString()} resp.</span>`;
+    b.onclick = () => { current = s.name; render(); };
+    $("cards").appendChild(b);
+  });
+}
+
+function dumbbell(seg, tot) {
+  const W = 300, H = 22, x = v => 6 + v / 100 * (W - 12);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" aria-hidden="true" preserveAspectRatio="none">
+    <line x1="${x(0)}" x2="${x(100)}" y1="${H/2}" y2="${H/2}" stroke="var(--grid)" stroke-width="2"/>
+    <line x1="${x(Math.min(seg, tot))}" x2="${x(Math.max(seg, tot))}" y1="${H/2}" y2="${H/2}" stroke="var(--blue-soft)" stroke-width="2"/>
+    <rect x="${x(tot) - 1}" y="3" width="2" height="${H - 6}" fill="var(--total)"/>
+    <circle cx="${x(seg)}" cy="${H/2}" r="5" fill="var(--blue)" stroke="var(--surface)" stroke-width="2"/>
+  </svg>`;
+}
+
+function render() {
+  const seg = DATA.segments.find(s => s.name === current);
+  renderCards();
+  $("seg-name").textContent = seg.name;
+  $("seg-meta").textContent = `${seg.share.toFixed(1)}% of U.S. adults (±${seg.moe.toFixed(1)} points, 95% margin) · ` +
+    `${seg.n.toLocaleString()} respondents · within-segment figures about ±${seg.within} points · ` +
+    `stability: mean Jaccard ${seg.jaccard[0].toFixed(2)}, worst run ${seg.jaccard[1].toFixed(2)}`;
+  $("caveat").hidden = !seg.caveat; $("caveat").textContent = seg.caveat;
+  $("persona-link").href = seg.persona;
+  $("th-seg").textContent = seg.name; $("legend-seg").textContent = seg.name;
+
+  let rows = DATA.rows.map(r => ({...r, seg: r.values[seg.name], gap: r.values[seg.name] - r.total}))
+    .filter(r => !$("section").value || r.section === $("section").value)
+    .filter(r => !$("clear-only").checked || Math.abs(r.gap) >= 10);
+  const byGap = $("sort").value === "gap";
+  if (byGap) rows.sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap));
+
+  const tb = $("rows"); tb.innerHTML = "";
+  let lastSection = null;
+  if (!rows.length) tb.innerHTML = `<tr><td colspan="5" class="muted">No trait matches this filter.</td></tr>`;
+  rows.forEach(r => {
+    if (!byGap && r.section !== lastSection) {
+      tb.insertAdjacentHTML("beforeend", `<tr class="section"><td colspan="5">${r.section}</td></tr>`);
+      lastSection = r.section;
+    }
+    const g = Math.round(r.gap * 10) / 10, tag = gapTag(r.gap);  // one decimal so the number agrees with the 10-point tag
+    const tr = document.createElement("tr");
+    tr.className = "trait";
+    tr.innerHTML = `<td>${r.label}${byGap ? `<div class="muted" style="font-size:12px">${r.section}</div>` : ""}</td>
+      <td class="chart">${dumbbell(r.seg, r.total)}</td>
+      <td class="num">${fmt(r.seg)}</td><td class="num">${fmt(r.total)}</td>
+      <td class="num">${g > 0 ? "+" : g < 0 ? "−" : ""}${Math.abs(g).toFixed(1)}<span class="tag ${tag}">${tag}</span></td>`;
+    tr.onmousemove = e => showTip(e, `<strong>${r.label}</strong><br>${seg.name}: ${fmt(r.seg)}<br>All adults: ${fmt(r.total)}<br>` +
+      `Gap: ${g > 0 ? "+" : g < 0 ? "−" : ""}${Math.abs(g).toFixed(1)} points${tag ? " (" + tag + ")" : ""}`);
+    tr.onmouseleave = () => $("tip").style.display = "none";
+    tb.appendChild(tr);
+  });
+}
+
+function showTip(e, html) {
+  const t = $("tip"); t.innerHTML = html; t.style.display = "block";
+  const x = Math.min(e.clientX + 14, innerWidth - t.offsetWidth - 8), y = e.clientY + 14;
+  t.style.left = x + "px"; t.style.top = (y + t.offsetHeight > innerHeight ? e.clientY - t.offsetHeight - 10 : y) + "px";
+}
+
+["section", "sort", "clear-only"].forEach(id => $(id).onchange = render);
+render();
+</script>
+</body>
+</html>
