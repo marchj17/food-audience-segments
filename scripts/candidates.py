@@ -53,6 +53,7 @@ if __name__ == "__main__":
         full = fit(X, w, k)
         cls = full.predict(Xa)
         np.save(f"data/processed/lca_k{k}_classes.npy", cls)
+        np.save(f"data/processed/lca_k{k}_probs.npy", full.predict_proba(Xa))  # profiles.py uses k=5 probs
         print(f"\n===== {k} segments =====")
         print(profile(df, w, pd.Series(cls, index=df.index)).to_string())
 

@@ -154,3 +154,14 @@ general habit of using the top of rating scales. Personas must say so and avoid 
 
 Result (2026-12-07): all 6 files pass. Test of the check: a planted wrong pair (91% with all adults 49%) and a wrong margin (±1.4) were both flagged, then reverted.
 Limit: unpaired numbers are only checked for membership, so a right number on the wrong trait could slip through there. Phase 6 (independent recompute) covers this.
+
+## Phase 7: number check extended to the case study and README (2026-12-08)
+
+`scripts/check_personas.py` now also checks `docs/case-study.md` and `README.md`, with two stricter rules:
+- A line that names a segment must use figures from that segment's column (not any column).
+- A share written with its margin ("26% (±1.3)" or "26% | ±1.3") must match the named segment's size exactly.
+
+Why: a planted wrong size in the README (19% for Healthy home cooks) first passed, because 19% equals an all-adults figure. With the size rule, planted wrong sizes in the README and `docs/segments.md` and a wrong trait figure in the case study were all flagged, then reverted.
+Two case-study figures come from the fit table, not the profile tables (13.3% and 5.9%, the smallest segment at 4 and 6 segments). The script lists them with their source.
+
+Reproducibility fix: `scripts/profiles.py` reads `data/processed/lca_k5_probs.npy`, but no script wrote it (it came from a one-off command in Phase 4). `scripts/candidates.py` now saves it.
