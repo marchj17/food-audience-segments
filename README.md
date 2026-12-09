@@ -1,6 +1,8 @@
 # Five food segments of U.S. adults
 
-An audience segmentation built from Pew Research Center's American Trends Panel Wave 164 (Feb. 24–Mar. 2, 2025). U.S. adults are grouped by how they think about and handle food, not by demographics. Each segment is then sized, profiled and turned into a persona a marketer can use.
+This project sorts U.S. adults into five groups by how they think about food and how they eat. Demographics such as age and income come afterward, to describe each group. Every group gets a size, a profile and a persona page written for marketers.
+
+The data is Pew Research Center's American Trends Panel Wave 164, a survey fielded Feb. 24 to Mar. 2, 2025.
 
 ![Segment sizes](outputs/charts/segment_sizes.png)
 
@@ -13,21 +15,23 @@ An audience segmentation built from Pew Research Center's American Trends Panel 
 | [Everything-matters enthusiasts](docs/personas/everything-matters-enthusiasts.md) | 10% (±0.9) |
 
 ## Start here
-- **[Case study](docs/case-study.md):** the problem, method, how the number of segments was chosen, validation and limitations.
-- **[Segment explorer](explorer/index.html):** download the repo and open `explorer/index.html` in a browser. It has five linked views: a 100-square size grid, an animated chart of each segment's gaps from all adults, one trait compared across segments, a clickable heatmap of the food questions, and the full 47-trait table. It shows aggregated results only.
-- **[Segment overview](docs/segments.md):** sizes, defining traits and caveats.
-- **Personas:** one page per segment in [`docs/personas/`](docs/personas/).
-- **Full profiles:** [`docs/segment-profiles.md`](docs/segment-profiles.md) covers demographics, social media and lifestyle.
-- **Validation:** [`docs/validation.md`](docs/validation.md) and [`docs/independent-check.md`](docs/independent-check.md).
+- [Case study](docs/case-study.md): the whole project in one read, including how the five segments were chosen and where the data falls short.
+- [Segment explorer](explorer/index.html): an interactive page with charts, a heatmap and a 47-trait table. Download the repo and open `explorer/index.html` in a browser. It shows aggregated results only.
+- [Segment overview](docs/segments.md): sizes, defining traits and caveats.
+- [Personas](docs/personas/): one page per segment.
+- [Full profiles](docs/segment-profiles.md): demographics, social media and lifestyle.
+- Checks: [validation](docs/validation.md) and the [independent check](docs/independent-check.md).
 
-## Method in brief
-Latent class analysis (StepMix) on 11 weighted food attitude and behavior questions, with 5 segments chosen on fit, split-half stability, segment size and usefulness. Before segmenting, 15 of Pew's published figures were reproduced from the raw data (largest gap 0.49 points). Every reported figure uses Pew's survey weights, and no figure rests on fewer than 150 respondents.
+## How it was done
+The segments come from 11 survey questions about food, such as how much cost matters and how often people order takeout. A latent class model (the StepMix package) found the groups. Five segments were chosen for statistical fit, stability when the model was rerun on half the sample, group size and usefulness.
+
+Before any of that, 15 figures from Pew's own report were recomputed from the raw data. The largest difference was 0.49 points. Every figure here uses Pew's survey weights, so it describes U.S. adults and not just the people surveyed. No figure rests on fewer than 150 respondents.
 
 ## Reproduce it
-The raw data is not in this repository. Pew's terms don't allow republishing it, and this project's rule is to publish aggregated results only.
+The raw data is not in this repo. Pew's terms don't allow sharing it, so only aggregated results are published here.
 
-1. Create a free Pew account and download ATP Wave 164 from pewresearch.org, agreeing to Pew's terms.
-2. Unzip it into `data/raw/W164_Mar25/`, keeping Pew's file names (`ATP W164.sav` and the rest).
+1. Make a free Pew account, agree to Pew's terms and download ATP Wave 164 from pewresearch.org.
+2. Unzip it into `data/raw/W164_Mar25/`. Keep Pew's file names (`ATP W164.sav` and the rest).
 3. Set up Python:
    ```bash
    python3 -m venv .venv
@@ -35,24 +39,22 @@ The raw data is not in this repository. Pew's terms don't allow republishing it,
    ```bash
    .venv/bin/pip install -r requirements.txt
    ```
-4. Run the scripts in this order:
+4. Run the scripts below in order, from the project folder, as `.venv/bin/python scripts/<name>.py`. Each one stops with an error if one of its checks fails.
 
 | Step | Script | What it does |
 |---|---|---|
-| 1 | `scripts/01_load_check.py` | Checks the file loaded correctly |
+| 1 | `scripts/01_load_check.py` | Checks that the file loaded correctly |
 | 2 | `scripts/02_reproduce_pew.py` | Recomputes 15 of Pew's published figures |
-| 3 | `scripts/lca.py` | Compares models with 1–7 segments (slow: several minutes) |
-| 4 | `scripts/candidates.py` | Profiles 4, 5 and 6 segments and saves the assignments |
-| 5 | `scripts/segment_stability.py` | Tests each of the 5 segments on 10 half-sample refits (slow) |
+| 3 | `scripts/lca.py` | Compares models with 1 to 7 segments (takes several minutes) |
+| 4 | `scripts/candidates.py` | Compares 4, 5 and 6 segments and saves each person's segment |
+| 5 | `scripts/segment_stability.py` | Reruns the model on 10 random halves of the sample (slow) |
 | 6 | `scripts/profiles.py` | Sizes and profiles the segments; writes `outputs/*.csv` |
 | 7 | `scripts/charts.py` | Draws the three charts |
 | 8 | `scripts/check_personas.py` | Checks every persona figure against the data |
-| 9 | `scripts/independent_check.py` | Independent recompute of sizes and traits |
+| 9 | `scripts/independent_check.py` | Recomputes sizes and traits a second way, as a cross-check |
 | 10 | `scripts/explorer.py` | Rebuilds `explorer/index.html` from the aggregated tables |
 
-Run each one from the project folder as `.venv/bin/python scripts/<name>.py`. Every script stops with an error if one of its checks fails.
-
 ## Data and attribution
-Data: Pew Research Center, American Trends Panel Wave 164 (Feb. 24–Mar. 2, 2025). Analysis by John March. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.
+Data: Pew Research Center, American Trends Panel Wave 164 (Feb. 24 to Mar. 2, 2025). Analysis by John March. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.
 
 This project is independent and is not affiliated with or endorsed by Pew Research Center. Persona names are labels for statistical segments, not real people.
