@@ -2,6 +2,8 @@
 
 **26% of U.S. adults** (±1.3 points, 95% margin) · 1,401 respondents · the most stable segment, stability score 0.89 (1 = perfect)
 
+![Healthy home cooks: biggest differences from all adults, by food attitudes, demographics and social media](../../outputs/charts/persona_healthy-home-cooks.png)
+
 ## What they believe
 - Health drives their food choices: 91% call health very or extremely important (all adults: 53%).
 - They feel they know what they're doing: 83% are very or extremely confident they know what's healthy (all adults: 49%).

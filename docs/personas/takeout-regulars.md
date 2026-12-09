@@ -2,6 +2,8 @@
 
 **13% of U.S. adults** (±1.0 points, 95% margin) · 575 respondents · the least stable segment, stability score 0.74 (1 = perfect). In 1 of 10 reruns on half the sample it mostly fell apart (0.39), so treat its edges as soft.
 
+![Takeout regulars: biggest differences from all adults, by food attitudes, demographics and social media](../../outputs/charts/persona_takeout-regulars.png)
+
 ## What they believe
 - They say their diet isn't healthy: 78% call it not too or not at all healthy (all adults: 20%), one of the two largest gaps in the study. Only 5% call it very or extremely healthy (all adults: 21%).
 - Health matters less to them: 17% call it very or extremely important (all adults: 53%).

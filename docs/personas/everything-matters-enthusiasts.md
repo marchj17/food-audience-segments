@@ -2,6 +2,8 @@
 
 **10% of U.S. adults** (±0.9 points, 95% margin) · 489 respondents · stability score 0.82 (1 = perfect)
 
+![Everything-matters enthusiasts: biggest differences from all adults, by food attitudes, demographics and social media](../../outputs/charts/persona_everything-matters-enthusiasts.png)
+
 **Read this first:** part of this segment comes from a way of answering. On four health-talk questions unrelated to food choices, they answered "extremely often" 15% of the time, against 8% for all adults. They seem to pick the top of every scale, so some of the high ratings below are inflated and the true gaps are probably smaller.
 
 ## What they believe

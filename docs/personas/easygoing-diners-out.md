@@ -2,6 +2,8 @@
 
 **24% of U.S. adults** (±1.3 points, 95% margin) · 1,288 respondents · stability score 0.83 (1 = perfect)
 
+![Easygoing diners-out: biggest differences from all adults, by food attitudes, demographics and social media](../../outputs/charts/persona_easygoing-diners-out.png)
+
 ## What they believe
 - Food choices matter less to them. Fewer of them rate any of the four factors as important:
   - Cost: 28% very or extremely important (all adults: 62%)

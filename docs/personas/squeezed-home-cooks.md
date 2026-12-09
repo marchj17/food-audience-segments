@@ -2,6 +2,8 @@
 
 **28% of U.S. adults** (±1.4 points, 95% margin) · 1,370 respondents · the largest segment · stability score 0.80, worst run 0.59 (1 = perfect)
 
+![Squeezed home cooks: biggest differences from all adults, by food attitudes, demographics and social media](../../outputs/charts/persona_squeezed-home-cooks.png)
+
 ## What they believe
 - Cost comes first: 93% call cost very or extremely important (all adults: 62%).
 - Prices get in the way: 63% say food prices make eating healthy a lot harder (all adults: 32%).

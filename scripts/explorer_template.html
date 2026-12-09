@@ -8,13 +8,13 @@
   :root {
     --bg: #f7f4ee; --card: #fdfbf7; --raised: #efe9df; --line: rgba(31,27,22,.08); --line2: rgba(31,27,22,.18);
     --ink: #1f1b16; --ink2: #5e554a; --ink3: #7b7266;
-    --green: #237f4a; --green-ink: #1b7340; --purple: #8e4ec6; --heat-max: 75;  /* colorblind-safe pair; heat cap keeps ink text >= 4.5:1 */ --n1: #ddd5c8; --n2: #cdc3b4;
+    --orange: #c45a00; --orange-ink: #a84d00; --teal: #008c84; --heat-max: 75;  /* colorblind-safe pair; heat cap keeps ink text >= 4.5:1 */ --n1: #ddd5c8; --n2: #cdc3b4;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #161513; --card: #1c1a18; --raised: #262421; --line: rgba(239,233,222,.08); --line2: rgba(239,233,222,.18);
-            --ink: #efe9de; --ink2: #aaa398; --ink3: #8a847a; --green: #4fb57c; --green-ink: #86d6a8; --purple: #a57ddc; --heat-max: 50;
+            --ink: #efe9de; --ink2: #aaa398; --ink3: #8a847a; --orange: #e07b2c; --orange-ink: #eb9450; --teal: #26a99d; --heat-max: 60;
             --n1: #3a3631; --n2: #48433c; }
   }
   * { box-sizing: border-box; }
@@ -30,9 +30,9 @@
   .num, .mono { font-variant-numeric: tabular-nums; }
   .mono { font-family: var(--mono); font-size: 12px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  a { color: var(--green-ink); }
+  a { color: var(--orange-ink); }
   button { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
 
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
   .top { display: grid; grid-template-columns: 340px 1fr; gap: 24px; margin-top: 32px; align-items: start; }
@@ -43,7 +43,7 @@
   .sq { aspect-ratio: 1; border-radius: 4px; background: var(--n1); cursor: pointer; border: 0; padding: 0;
         transition: background-color 300ms var(--ease), opacity 300ms var(--ease); }
   .sq.alt { background: var(--n2); }
-  .sq.on { background: var(--green); }
+  .sq.on { background: var(--orange); }
   .waffle.hovering .sq:not(.hov):not(.on) { opacity: .45; }
   .seglist { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; }
   .seg { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; text-align: left;
@@ -52,7 +52,7 @@
   .seg:hover { background: var(--raised); }
   .seg[aria-pressed="true"] { background: var(--raised); border-color: var(--line2); }
   .seg .nm { font-weight: 500; }
-  .seg[aria-pressed="true"] .nm { color: var(--green-ink); }
+  .seg[aria-pressed="true"] .nm { color: var(--orange-ink); }
   .seg .sh { font-size: 15px; font-weight: 500; text-align: right; }
   .seg .mt { grid-column: 1 / -1; font-size: 12px; color: var(--ink3); }
 
@@ -85,8 +85,8 @@
   .band { position: absolute; top: 0; bottom: 0; left: calc(50% - 50% * 10 / 60); width: calc(100% * 10 / 60); background: var(--raised); }
   .zero { position: absolute; top: 0; bottom: 0; left: calc(50% - 1px); width: 2px; background: var(--ink); }
   .bar { position: absolute; top: 9px; height: 14px; width: 50%; transition: transform 450ms var(--ease), opacity 450ms var(--ease); }
-  .bar.pos { left: 50%; transform-origin: left center; background: var(--green); border-radius: 0 4px 4px 0; }
-  .bar.neg { right: 50%; transform-origin: right center; background: var(--purple); border-radius: 4px 0 0 4px; }
+  .bar.pos { left: 50%; transform-origin: left center; background: var(--orange); border-radius: 0 4px 4px 0; }
+  .bar.neg { right: 50%; transform-origin: right center; background: var(--teal); border-radius: 4px 0 0 4px; }
   .bar.soft { opacity: .38; }
   .grow .val { text-align: right; padding-right: 8px; white-space: nowrap; }
   .grow .val b { font-weight: 500; }
@@ -102,8 +102,8 @@
   .ctrack { position: relative; height: 16px; }
   .cbar { position: absolute; inset: 0; transform-origin: left center; background: var(--n2); border-radius: 0 4px 4px 0;
           transition: transform 450ms var(--ease), background-color 300ms var(--ease); }
-  .crow.sel .cbar { background: var(--green); }
-  .crow.sel .nm { color: var(--green-ink); font-weight: 500; }
+  .crow.sel .cbar { background: var(--orange); }
+  .crow.sel .nm { color: var(--orange-ink); font-weight: 500; }
   .cline { position: absolute; top: -4px; bottom: 0; width: 2px; background: var(--ink); transition: left 0s; }
   .cline-wrap { position: absolute; top: 0; bottom: 0; left: 162px; right: 60px; pointer-events: none;
                 transition: transform 450ms var(--ease); }
@@ -116,7 +116,7 @@
   .heat thead th button, .heat tbody th button { border: 0; background: none; cursor: pointer; width: 100%; padding: 4px; border-radius: 6px;
              text-align: inherit; line-height: 1.2; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
   .heat thead th button:hover, .heat tbody th button:hover { background: var(--raised); }
-  .heat thead th.sel button { color: var(--green-ink); font-weight: 500; }
+  .heat thead th.sel button { color: var(--orange-ink); font-weight: 500; }
   .heat tbody th { text-align: left; width: 40%; }
   .heat tbody th.sel button { background: var(--raised); color: var(--ink); }
   .heat td { text-align: center; height: 32px; border-radius: 4px; font-size: 13px; cursor: pointer;
@@ -138,7 +138,7 @@
   .db .trk { left: 0; right: 0; top: 9px; height: 2px; background: var(--raised); }
   .db .span { top: 9px; height: 2px; background: var(--n2); }
   .db .tk { top: 2px; width: 2px; height: 16px; margin-left: -1px; background: var(--ink); }
-  .db .dot { top: 5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 2px var(--card); }
+  .db .dot { top: 5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 2px var(--card); }
   .tag { font-size: 12px; color: var(--ink3); margin-left: 4px; }
   .tag.clear { color: var(--ink); font-weight: 500; }
 
@@ -210,8 +210,8 @@
       </div>
       <div class="gap-body" id="gap-body" role="list"></div>
       <div class="legend">
-        <span><span class="key" style="background:var(--green)"></span>Above all adults</span>
-        <span><span class="key" style="background:var(--purple)"></span>Below all adults</span>
+        <span><span class="key" style="background:var(--orange)"></span>Above all adults</span>
+        <span><span class="key" style="background:var(--teal)"></span>Below all adults</span>
         <span><span class="key" style="background:var(--raised);box-shadow:inset 0 0 0 1px var(--line2)"></span>Within 10 points: lighter bars, a leaning at most</span>
         <span><span class="key" style="background:var(--ink);width:2px;border-radius:0"></span>All adults</span>
         <span>Click a row to compare that trait across segments</span>
@@ -229,7 +229,7 @@
 
     <section class="card" aria-labelledby="heat-h">
       <h3 id="heat-h">The eleven food questions that define the segments</h3>
-      <p class="muted" style="margin-top:4px">% of each segment. Green is above all adults, purple below. Click a segment to select it, or a question to compare it.</p>
+      <p class="muted" style="margin-top:4px">% of each segment. Orange is above all adults, teal below. Click a segment to select it, or a question to compare it.</p>
       <table class="heat" id="heat"></table>
     </section>
   </div>
@@ -435,7 +435,7 @@ function renderCmp() {
 
 /* ---------- heatmap ---------- */
 // CSS blends the color, so cells follow the light or dark theme
-const heatColor = d => `color-mix(in srgb, var(${d >= 0 ? "--green" : "--purple"}) calc(var(--heat-max) * ${(Math.min(Math.abs(d) / MAX, 1)).toFixed(3)} * 1%), var(--raised))`;
+const heatColor = d => `color-mix(in srgb, var(${d >= 0 ? "--orange" : "--teal"}) calc(var(--heat-max) * ${(Math.min(Math.abs(d) / MAX, 1)).toFixed(3)} * 1%), var(--raised))`;
 function buildHeat() {
   const short = s => s.replace(" home cooks", "<br>home cooks").replace(" diners-out", "<br>diners-out")
     .replace("Takeout regulars", "Takeout<br>regulars").replace("Everything-matters enthusiasts", "Everything-<br>matters");
